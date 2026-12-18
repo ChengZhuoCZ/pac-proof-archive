@@ -1,0 +1,63 @@
+Started clean AbsolutePaper build at 2026-12-18T16:10:55Z
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+Lake version 5.0.0-6caaee8 (Lean version 4.19.0)
+Build completed successfully.
+Finished AbsolutePaper at 2026-12-18T16:12:40Z
+Re-elaborated AbsolutePaper at 2026-12-18T16:12:45Z
+Project modules rebuilt from source: 134
+Pinned dependencies: 9
+Build errors: 0
+Build warnings: 122
+  unnecessarySeqFocus  29
+  unnecessarySimpa  1
+  unreachableTactic  10
+  unusedSectionVars  59
+  unusedTactic  12
+  unusedVariables  11
+
+Audit.lean
+'AbsolutePAC.Risk.deterministic_absolute_learning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsolutePAC.Risk.randomized_absolute_learning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsolutePAC.Risk.deterministic_absolute_sample_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsolutePAC.Risk.randomized_absolute_sample_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsolutePAC.Lower.deterministic_label_sample_complexity_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AbsolutePAC.Lower.familyShatters_iff_listFatShatters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsolutePAC.endpoints_attain_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsolutePAC.bounded_minimax_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsolutePAC.randomized_worstcase_ge_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsolutePAC.abs_clipPrediction_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsolutePAC.clipPrediction_preserves_leaveOneOut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsolutePAC.abs_decomposition_clipped_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsolutePAC.Risk.measurable_deterministicLearner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsolutePAC.Risk.measurable_randomizedLearner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsolutePAC.Risk.deterministicLearner_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsolutePAC.Risk.randomizedLearner_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsolutePAC.Risk.measurePreserving_actualTraining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsolutePAC.Risk.measurable_randomizedRisk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsolutePAC.Risk.measurable_randomized_training' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsolutePAC.Partial.partial_rademacher_logFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsolutePAC.Lower.hardFamily_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsolutePAC.Lower.finite_seed_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsolutePAC.Threshold.rademacher_width_single_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsolutePAC.Risk.randomized_population_mgf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AbsolutePAC.Risk.deterministic_population_mgf' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 134 modules, 957 safe declarations, 696 theorem declarations. Code generation produced 62 unsafe axiom records. Transitive axioms [propext,
+ Quot.sound,
+ Classical.choice]
+AbsolutePAC.Risk.deterministic_absolute_sample_size uses AbsolutePAC.Risk.deterministic_absolute_learning
+AbsolutePAC.Risk.deterministic_absolute_sample_size uses AbsolutePAC.Risk.deterministic_population_mgf
+AbsolutePAC.Risk.randomized_absolute_sample_size uses AbsolutePAC.Risk.randomized_absolute_learning
+AbsolutePAC.Risk.randomized_absolute_sample_size uses AbsolutePAC.Risk.randomized_population_mgf
+AbsolutePAC.Risk.randomized_absolute_sample_size uses AbsolutePAC.Risk.measurePreserving_actualTraining
+AbsolutePAC.Risk.randomized_absolute_sample_size uses AbsolutePAC.Threshold.rademacher_width_single_scale
+AbsolutePAC.Lower.deterministic_label_sample_complexity_lower uses AbsolutePAC.Lower.hardFamily_exact
+AbsolutePAC.Lower.deterministic_label_sample_complexity_lower uses AbsolutePAC.Lower.finite_seed_reduction
+AbsolutePAC.Lower.deterministic_label_sample_complexity_lower uses AbsolutePAC.Lower.hardPAC_lower
+
+LabelDomain.lean
+'AbsolutePAC.Risk.empiricalData_measurable_iff_on_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+QueryCount.lean
+'AbsolutePAC.Risk.randomized_endpoint_evaluations' depends on axioms: [propext, Classical.choice, Quot.sound]

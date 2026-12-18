@@ -1,0 +1,61 @@
+Started clean CriticalEntropyFull build at 2026-12-18T16:17:46Z
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+Lake version 5.0.0-6caaee8 (Lean version 4.19.0)
+Build completed successfully.
+Finished CriticalEntropyFull at 2026-12-18T16:19:38Z
+Re-elaborated CriticalEntropyFull at 2026-12-18T16:19:45Z
+Project modules rebuilt from source: 63
+Pinned dependencies: 9
+Build errors: 0
+Build warnings: 138
+  unnecessarySeqFocus  59
+  unnecessarySimpa  1
+  unreachableTactic  15
+  unusedSectionVars  25
+  unusedTactic  17
+  unusedVariables  21
+
+Audit.lean
+'CriticalEntropy.gap_energy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEntropy.variance_stability_at_unit_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenterCount.center_counting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEntropy.high_mass_at_critical_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEntropy.integerCover_of_highMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEntropy.integer_cover_at_critical_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEntropy.single_log_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEntropy.critical_cover_numbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEntropy.Cstar_ge_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEntropy.fixed_scale_finite_matching_at_paper_constant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEntropy.fixed_lower_of_block_embeddings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEntropy.fixed_scale_finite_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEntropy.fixed_scale_entropy_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEntropy.fixed_threshold_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEntropy.leastChainCover_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEntropy.binary_chain_constant_ge_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEntropy.threshold_blockL2_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEntropy.fatDim_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEntropy.closedCovers_least_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEntropy.covers_one_of_fatDim_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEntropy.blockSwitch_closed_cover_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEntropy.fixed_threshold_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEntropy.geometric_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 63 modules, 1256 safe declarations, 1011 theorem declarations. Code generation produced 16 unsafe axiom records. Transitive axioms [propext,
+ Quot.sound,
+ Classical.choice]
+CriticalEntropy.critical_cover_numbers uses CriticalEntropy.single_log_upper
+CriticalEntropy.critical_cover_numbers uses CriticalEntropy.integer_cover_at_critical_scale
+CriticalEntropy.critical_cover_numbers uses CenterCount.center_counting
+CriticalEntropy.critical_cover_numbers uses CriticalEntropy.gap_energy_bound
+CriticalEntropy.Cstar_ge_two uses CriticalEntropy.single_log_upper
+CriticalEntropy.fixed_scale_finite_matching uses CriticalEntropy.fixed_scale_finite_matching_at_paper_constant
+CriticalEntropy.fixed_scale_finite_matching_at_paper_constant uses CriticalEntropy.geometric_kernel
+CriticalEntropy.fixed_scale_finite_matching_at_paper_constant uses CriticalEntropy.blockSwitch_closed_cover_lower
+CriticalEntropy.fixed_threshold_matching uses CriticalEntropy.fixed_threshold_lower
+CriticalEntropy.fixed_threshold_matching uses CriticalEntropy.fixed_lower_of_block_embeddings
+CriticalEntropy.fixed_threshold_matching uses CriticalEntropy.blockSwitch_closed_cover_lower
+CriticalEntropy.fixed_threshold_matching uses CriticalEntropy.geometric_kernel
+
+NormalizedMetric.lean
+'CriticalEntropy.cover_iff_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]

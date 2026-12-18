@@ -1,0 +1,199 @@
+name = "critical_entropy"
+version = "1.0.1"
+defaultTargets = ["CriticalEntropyFull"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "c44e0c8ee63ca166450922a373c7409c5d26b00b"
+
+[[lean_lib]]
+name = "AffineBound"
+
+[[lean_lib]]
+name = "BallLaw"
+
+[[lean_lib]]
+name = "BlockKernel"
+
+[[lean_lib]]
+name = "BlockMGF"
+
+[[lean_lib]]
+name = "BlockSwitch"
+
+[[lean_lib]]
+name = "CenterAdaptive"
+
+[[lean_lib]]
+name = "CenterAdaptiveBase"
+
+[[lean_lib]]
+name = "CenterCountingMain"
+
+[[lean_lib]]
+name = "CenterCountingSteps"
+
+[[lean_lib]]
+name = "CenterGeometryCore"
+
+[[lean_lib]]
+name = "CenterLimits"
+
+[[lean_lib]]
+name = "CenterSampleBase"
+
+[[lean_lib]]
+name = "CenterStatement"
+
+[[lean_lib]]
+name = "CenterWitnessPotential"
+
+[[lean_lib]]
+name = "Contraction"
+
+[[lean_lib]]
+name = "CoverCounting"
+
+[[lean_lib]]
+name = "CoverNumberUpper"
+
+[[lean_lib]]
+name = "CriticalEntropyFull"
+
+[[lean_lib]]
+name = "Definitions"
+
+[[lean_lib]]
+name = "Discrete"
+
+[[lean_lib]]
+name = "Distill"
+
+[[lean_lib]]
+name = "FiniteLaw"
+
+[[lean_lib]]
+name = "FiniteLower"
+
+[[lean_lib]]
+name = "FiniteMatching"
+
+[[lean_lib]]
+name = "FiniteMinimax"
+
+[[lean_lib]]
+name = "FiniteUpper"
+
+[[lean_lib]]
+name = "FixedThresholdLower"
+
+[[lean_lib]]
+name = "FixedThresholdMatching"
+
+[[lean_lib]]
+name = "FixedThresholdUpper"
+
+[[lean_lib]]
+name = "FixedTransfer"
+
+[[lean_lib]]
+name = "GapEnergyProof"
+
+[[lean_lib]]
+name = "GapPair"
+
+[[lean_lib]]
+name = "GapScalarEstimate"
+
+[[lean_lib]]
+name = "GapVariance"
+
+[[lean_lib]]
+name = "GridMeasure"
+
+[[lean_lib]]
+name = "GridSteps"
+
+[[lean_lib]]
+name = "HighMassProof"
+
+[[lean_lib]]
+name = "HighMassTarget"
+
+[[lean_lib]]
+name = "IntegerGap"
+
+[[lean_lib]]
+name = "IntegerReduction"
+
+[[lean_lib]]
+name = "JensenSquare"
+
+[[lean_lib]]
+name = "Kernel"
+
+[[lean_lib]]
+name = "MassToCover"
+
+[[lean_lib]]
+name = "MatchingEntropy"
+
+[[lean_lib]]
+name = "OptimalConstant"
+
+[[lean_lib]]
+name = "PosteriorJoint"
+
+[[lean_lib]]
+name = "ProjectionCover"
+
+[[lean_lib]]
+name = "QuadraticWalk"
+
+[[lean_lib]]
+name = "Radius"
+
+[[lean_lib]]
+name = "Reduction"
+
+[[lean_lib]]
+name = "SauerPatterns"
+
+[[lean_lib]]
+name = "SauerPrefixKernel"
+
+[[lean_lib]]
+name = "Sharpness"
+
+[[lean_lib]]
+name = "SharpnessClosed"
+
+[[lean_lib]]
+name = "ShellInfrastructure"
+
+[[lean_lib]]
+name = "SmoothBall"
+
+[[lean_lib]]
+name = "Switching"
+
+[[lean_lib]]
+name = "Symmetrize"
+
+[[lean_lib]]
+name = "ThresholdClass"
+
+[[lean_lib]]
+name = "ThresholdL2WellDefined"
+
+[[lean_lib]]
+name = "UniformCover"
+
+[[lean_lib]]
+name = "VarianceStabilityProof"
+
+[[lean_lib]]
+name = "WalkContraction"
+
