@@ -1,0 +1,1129 @@
+% !TeX program = pdflatex
+% Standalone source. Compile twice with pdfLaTeX for all cross-references.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+\title{Euclidean Metric Entropy at the Critical Fat-Shattering Scale}
+\author{Zhuo Cheng, Yian Zhang, and Yeyao Hu}
+\date{Proof-only snapshot}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm,top=25mm,bottom=26mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage{enumitem,graphicx,booktabs,caption}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\usepackage{microtype,xcolor,fancyhdr,titlesec,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{111820}
+\definecolor{link}{HTML}{0B4F6C}
+\definecolor{warm}{HTML}{8C3B16}
+\definecolor{pale}{HTML}{EBF3F5}
+\definecolor{muted}{HTML}{4A5568}
+\definecolor{figblue}{HTML}{1F5F99}
+\definecolor{figray}{HTML}{174A78}
+\definecolor{figrust}{HTML}{B5522B}
+\definecolor{figgray}{HTML}{7B8794}
+\usepackage[unicode,colorlinks,allcolors=link,bookmarksnumbered]{hyperref}
+\hypersetup{
+  pdfsubject={Dimension-free Euclidean metric entropy at the critical fat-shattering threshold},
+  pdfkeywords={metric entropy, covering numbers, fat-shattering dimension, critical shattering scale, empirical processes}
+}
+
+\newtheoremstyle{journalplain}{8pt}{6pt}{\itshape}{}{\bfseries\color{ink}}{.}{0.5em}{}
+\newtheoremstyle{journalrem}{7pt}{5pt}{\normalfont}{}{\bfseries\color{ink}}{.}{0.5em}{}
+\theoremstyle{journalplain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{journalrem}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.4em}
+\setlength{\parskip}{0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\footnotesize\scshape\color{muted}Euclidean Metric Entropy at the Critical Fat-Shattering Scale}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{\thesubsection.}{0.5em}{}
+\titleformat{\paragraph}[runin]{\normalsize\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{3.0ex plus 0.8ex minus 0.2ex}{1.3ex}
+\titlespacing*{\subsection}{0pt}{2.2ex plus 0.5ex minus 0.2ex}{0.8ex}
+\titlespacing*{\paragraph}{0pt}{1.4ex plus 0.3ex}{0.55em}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prb}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\fat}{\operatorname{fat}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\bnorm}[1]{\bigl\lVert #1\bigr\rVert}
+\newcommand{\file}[1]{\textup{\texttt{\detokenize{#1}}}}
+
+\makeatletter
+\hypersetup{pdftitle={\@title},pdfauthor={\@author}}
+\renewcommand{\maketitle}{%
+  \thispagestyle{plain}%
+  \begin{center}%
+    \vspace*{2pt}%
+    {\LARGE\bfseries\color{ink}Euclidean Metric Entropy at the\\[3.5pt] Critical Fat-Shattering Scale\par}%
+    \ifx\@author\@empty\else
+      \vspace{8pt}{\normalsize\@author\par}%
+      \vspace{3pt}{\small Corresponding author: Yeyao Hu\par}%
+    \fi
+    \ifx\@date\@empty\else
+      \vspace{7pt}{\small\color{muted}\@date\par}%
+    \fi
+  \end{center}%
+  \vspace{6pt}%
+}
+\makeatother
+
+\renewenvironment{abstract}{%
+  \begin{center}%
+    \begin{minipage}{0.88\linewidth}%
+      \small\noindent\textbf{Abstract.}\ \ignorespaces
+}{%
+      \par
+    \end{minipage}%
+  \end{center}%
+  \vspace{6pt}%
+}
+\begin{document}
+\maketitle
+\section{Definitions and main results}\label{sec:intro}
+Fix $n\ge1$. We use the normalized Euclidean metric
+\[
+ \rho_2(u,v)=\left(\frac{1}{n}\sum_{i=1}^n |u_i-v_i|^2\right)^{1/2},\qquad
+ B_2(y,r)=\bigl\{x\in\R^n:\rho_2(x,y)\le r\bigr\},
+\]
+For nonempty bounded $V\subseteq\R^n$, let $N_2(V,r)$ be the least number of such closed balls with centers in $\R^n$ covering $V$. For $V\subseteq[-1,1]^n$, coordinatewise projection allows the centers to lie in the cube. For an infinite $V$, set $N_2(V,0)=+\infty$. All logarithms are natural.
+
+The dimension $\fat_\gamma(V)$ is the largest $|I|$ for $I\subseteq\{1,\dots,n\}$ such that there are thresholds $(a_i)_{i\in I}$ and for each $\sigma\in\{-1,1\}^I$ some $v\in V$ satisfies
+\[
+ \sigma_i(v_i-a_i)\ge\frac{\gamma}{2}\qquad\text{for all }i\in I
+\]
+The empty set is allowed. This is the gap-$\gamma$ convention. The following theorem answers the question in \cite[Section~2.2.2]{AHMW} at the original radius.
+
+\begin{theorem}[Single-logarithm upper bound]\label{thm:upper}
+There exists an absolute constant $C>0$ such that for every $n\ge 1$, every nonempty set $V\subseteq[-1,1]^n$, every $0<\gamma\le 2$, and every $0<\varepsilon<1$,
+\begin{equation}\label{eq:main-upper}
+ \log N_2(V,\gamma/2+\varepsilon)\le C\,\fat_\gamma(V)\log(e/\varepsilon).
+\end{equation}
+The same inequality holds when $V$ is covered by open $\rho_2$-balls of radius $\gamma/2+\varepsilon$.
+\end{theorem}
+
+\begin{theorem}[Fixed-scale finite matching bound]\label{thm:lower}
+There exists an absolute constant $c>0$ such that for every $d\ge 1$ and $m\ge 2$, one can construct a finite set $V_{d,m}\subseteq[-1,1]^{dm}$ with $\fat_1(V_{d,m})=d$ satisfying
+\begin{equation}\label{eq:main-lower}
+ (cM)^d\le N_2(V_{d,m},1/2+\varepsilon)\le (1+M)^d,\qquad M=\min\{m,\varepsilon^{-1}\},
+\end{equation}
+simultaneously for all $0<\varepsilon<1$. On the interval $1/m\le\varepsilon<1$, the covering entropy satisfies $\log N_2(V_{d,m},1/2+\varepsilon)=d\log(1/\varepsilon)+O(d)$.
+\end{theorem}
+
+Endow $\Omega=\{1,\dots,d\}\times(0,1]$ with the product probability measure $\mu_\Omega$ of the uniform law on $\{1,\dots,d\}$ and Lebesgue measure on $(0,1]$, and let $\mathcal{F}_d$ consist of all measurable functions $f:\Omega\to(-1,0)\cup(0,1)$ admitting thresholds $t_1,\dots,t_d\in[0,1]$ such that $f(i,x)>0$ if and only if $x\le t_i$. For this class, fat-shattering is defined on finite subsets of $\Omega$ and the $L_2(\mu_\Omega)$ covering number uses external centers.
+
+\begin{corollary}[Fixed function class at unit scale]\label{cor:func}
+For every $d\ge 1$, the class $\mathcal{F}_d$ satisfies $\fat_1(\mathcal{F}_d)=d$, and with the constant $c>0$ of Theorem~\ref{thm:lower},
+\begin{equation}\label{eq:func-entropy}
+ (c/\varepsilon)^d\le N\bigl(\mathcal{F}_d,L_2(\mu_\Omega),1/2+\varepsilon\bigr)\le\lceil 1/\varepsilon\rceil^d
+\end{equation}
+for all $0<\varepsilon<1$.
+\end{corollary}
+
+Define the optimal universal constant of Theorem~\ref{thm:upper} by
+\begin{equation}\label{eq:Cstar-def}
+ C_*=\sup_{\substack{n\ge 1,\;\varnothing\ne V\subseteq[-1,1]^n\\ 0<\gamma\le 2,\;0<\varepsilon<1,\;\fat_\gamma(V)>0}}
+ \frac{\log N_2(V,\gamma/2+\varepsilon)}{\fat_\gamma(V)\log(e/\varepsilon)}.
+\end{equation}
+
+\begin{proposition}[Binary switching chain and lower bound on $C_*$]\label{prop:const}
+For $m\ge 1$, let $W_m=\{h_0,h_1,\dots,h_m\}\subseteq\{-1,1\}^m$, where $h_t$ takes the value $+1$ on its first $t$ coordinates and $-1$ on the remaining $m-t$ coordinates. Then $\fat_\gamma(W_m)=1$ for every $0<\gamma\le 2$, and for every $r\ge 0$,
+\begin{equation}\label{eq:chain-exact}
+ N_2(W_m,r)=\left\lceil\frac{m+1}{1+\lfloor mr^2\rfloor}\right\rceil.
+\end{equation}
+At $(m,\gamma,\varepsilon)=(k^2,1/k,1/(2k))$ as $k\to\infty$, the formula \eqref{eq:chain-exact} gives $C_*\ge 2$.
+\end{proposition}
+
+Whether $C_*=2$ holds globally across all parameters remains an open quantitative question distinct from Theorem~\ref{thm:upper}.
+
+\paragraph{Obstruction below the critical radius.} For any $0<\delta'<\delta<1$, the rescaled full cube $V=\{-(1-\delta')\gamma/2,\,(1-\delta')\gamma/2\}^n$ has coordinate diameter $(1-\delta')\gamma<\gamma$, so $\fat_\gamma(V)=0$. Put $b=(1-\delta')\gamma/2$ and $r=(1-\delta)\gamma/2<b$. For a uniform sign vector $\omega$, membership of $b\omega$ in a ball centered at $y\ne0$ implies $\sum_i\omega_i y_i\ge \sqrt{n(b^2-r^2)}(\sum_i y_i^2)^{1/2}/b$ by the arithmetic--geometric mean inequality. The Rademacher tail bound from $\cosh z\le e^{z^2/2}$ gives mass at most $\exp[-n(1-r^2/b^2)/2]$ for every such ball. The ball at $0$ is empty on $V$, so $\log N_2(V,r)\ge n(1-r^2/b^2)/2$.
+
+\section{Interleaved discretization and reduction to integer classes}\label{sec:discrete}
+
+To preserve the shattering scale $\gamma$ without loss, we pass from $V\subseteq[-1,1]^n$ to a finite integer matrix whose rows lie in $\{0,\dots,B\}^m$, equipped with the normalized Euclidean norm $\norm{x-y}=\bigl(m^{-1}\sum_{\ell=1}^m|x_\ell-y_\ell|^2\bigr)^{1/2}$ on $\R^m$. For a coordinate $\ell\in\{1,\dots,m\}$ and an integer threshold $t\in\{1,\dots,B-1\}$, we call the pair $(\ell,t)$ a \emph{test} and assign to each row $x\in\{0,\dots,B\}^m$ the ternary outcome
+\begin{equation}\label{eq:ternary-sign}
+ +\quad\text{if }x_\ell>t,\qquad
+ -\quad\text{if }x_\ell<t,\qquad
+ *\quad\text{if }x_\ell=t.
+\end{equation}
+Only the strict inequalities $x_\ell>t$ and $x_\ell<t$ count as realizing a binary sign (in contrast to multiclass Natarajan or graph shattering on $\{0,\dots,B\}^m$ \cite{Natarajan89,BDCHL}, the boundary symbol $*$ acts as an undefined partial outcome in the sense of \cite{AHHM} and never participates in a shattered pattern): a finite collection of tests $((\ell_1,t_1),\dots,(\ell_k,t_k))$ is \emph{strictly shattered} by $W\subseteq\{0,\dots,B\}^m$ if for every $\sigma\in\{+,-\}^k$ there exists $x\in W$ that realizes $\sigma_r$ on $(\ell_r,t_r)$ for all $1\le r\le k$ (so $x_{\ell_r}\ne t_r$ for every $r$).
+
+\begin{proposition}[Covering bound for integer classes]\label{prop:integer}
+There exists an absolute constant $C>0$ with the following property. Let $m\ge 1,\ B\ge 2$, and $d\ge 1$ be integers, and let $W\subseteq\{0,\dots,B\}^m$ be a nonempty set such that every strictly shattered collection of tests on $W$ has cardinality at most $d$. Then for every $0<\tau<1/8$ and $R=d\log(eB/\tau)$,
+\begin{equation}\label{eq:integer-cover}
+ \log N_2\Bigl(W,\,\sqrt{1/4+2\tau}+\sqrt{\tau}\Bigr)\le C R.
+\end{equation}
+\end{proposition}
+
+Throughout Sections~\ref{sec:gap}--\ref{sec:cover}, the letter $C$ (and $c$) denotes a positive absolute constant whose numerical value may change from one occurrence to the next, while constants carrying subscripts or primes ($C_0,C_1,a_0,K_0,K_1,\delta_0,\dots$) remain fixed throughout the argument in which they are introduced. Before turning to the proof of Proposition~\ref{prop:integer}, we check that it implies Theorem~\ref{thm:upper} without requiring $V$ to be finite.
+
+\begin{proof}[Proof of Theorem~\ref{thm:upper} assuming Proposition~\ref{prop:integer}]
+Write $d=\fat_\gamma(V)$. When $d=0$, no single coordinate is $\gamma$-shattered, so $|u_i-v_i|<\gamma$ for every $u,v\in V$ and every $i\in\{1,\dots,n\}$ (if $u_i-v_i\ge\gamma$ held for some pair, the midpoint threshold $a_i=(u_i+v_i)/2$ would satisfy $u_i-a_i\ge\gamma/2$ and $a_i-v_i\ge\gamma/2$). Put $z_i=\frac{1}{2}(\inf_{v\in V}v_i+\sup_{v\in V}v_i)\in[-1,1]$. Because $\sup_{v\in V}v_i-\inf_{v\in V}v_i\le\gamma$ even when the extrema are not attained, $|v_i-z_i|\le\gamma/2$ holds for all $v\in V$ and all $1\le i\le n$. Thus $\rho_2(v,z)\le\gamma/2<\gamma/2+\varepsilon$ for every $v\in V$, and a single open (or closed) ball around $z$ covers $V$, so $\log N_2(V,\gamma/2+\varepsilon)=0$.
+
+Assume from now on that $d\ge 1$, and define the discretization parameters
+\begin{equation}\label{eq:disc-params}
+ \beta=\frac{\varepsilon}{8},\qquad
+ q=\left\lceil\frac{\gamma}{\beta}\right\rceil,\qquad
+ s=q\beta,\qquad
+ B=\left\lceil\frac{2}{\beta}\right\rceil+1,\qquad
+ \tau=\frac{\varepsilon^2}{4096}.
+\end{equation}
+Here $q\ge 1$ and $\gamma\le s<\gamma+\beta$, while $B\ge 3$ and $0<\tau<1/4096<1/8$. With $m=nq$, assign to each $v\in V$ the integer vector $x(v)=(x_{ij})_{1\le i\le n,\,0\le j<q}\in\Z^m$ given by
+\begin{equation}\label{eq:interleaved-map}
+ w_i=\left\lfloor\frac{v_i+1}{\beta}\right\rfloor,\qquad
+ x_{ij}=\left\lfloor\frac{w_i+j}{q}\right\rfloor,\qquad 1\le i\le n,\quad 0\le j<q.
+\end{equation}
+Since $v_i\in[-1,1]$, we have $0\le w_i\le\lfloor 2/\beta\rfloor\le\lceil 2/\beta\rceil$, and for $0\le j\le q-1$ it follows that
+\[
+ 0\le x_{ij}\le\left\lfloor\frac{\lceil 2/\beta\rceil+q-1}{q}\right\rfloor
+ =1+\left\lfloor\frac{\lceil 2/\beta\rceil-1}{q}\right\rfloor
+ \le 1+\lceil 2/\beta\rceil=B.
+\]
+The image $W=\{x(v):v\in V\}$ is thus a nonempty finite subset of $\{0,\dots,B\}^m$.
+
+We claim that no strictly shattered set of tests on $W$ has size larger than $d$. For any coordinate $(i,j)$ and threshold $1\le t<B$, the floor definition \eqref{eq:interleaved-map} translates strict outcomes into integer bounds on $w_i$:
+\begin{align}
+ x_{ij}>t &\iff w_i+j\ge(t+1)q \iff w_i\ge(t+1)q-j,\label{eq:strict-plus}\\
+ x_{ij}<t &\iff w_i+j\le tq-1 \iff w_i<tq-j.\label{eq:strict-minus}
+\end{align}
+Suppose two tests $((i,j_1),t_1)$ and $((i,j_2),t_2)$ share the same first index $i$. After swapping the two tests if necessary so that $(t_1+1)q-j_1\ge(t_2+1)q-j_2$, any row realizing $+$ on the first test satisfies $w_i\ge(t_1+1)q-j_1\ge(t_2+1)q-j_2>t_2 q-j_2$ because $q\ge 1$, so it cannot simultaneously satisfy $w_i<t_2 q-j_2$ as required by $-$ on the second test. Any collection of tests strictly shattered by $W$ must act on pairwise distinct original coordinates $i\in\{1,\dots,n\}$. From \eqref{eq:strict-plus} we have $v_i+1\ge\beta w_i\ge((t+1)q-j)\beta$, while \eqref{eq:strict-minus} gives $v_i+1<\beta(w_i+1)\le(tq-j)\beta$. The difference between these two bounds is $q\beta=s\ge\gamma$, so setting the threshold $a_i=-1+((t+\frac{1}{2})q-j)\beta$ turns every strict sign pattern realized in $W$ on $((i_r,j_r),t_r)_{r=1}^{d'}$ into a $\gamma$-shattering witness in $V$ on $\{i_1,\dots,i_{d'}\}$. This confirms $d'\le\fat_\gamma(V)=d$.
+
+Proposition~\ref{prop:integer} now furnishes $N\le e^{CR}$ centers $y^{(1)},\dots,y^{(N)}\in\R^m$ with $R=d\log(eB/\tau)$ such that every $x\in W$ lies within $\norm{x-y}\le\sqrt{1/4+2\tau}+\sqrt{\tau}$ of some $y=y^{(\ell)}$. Map each center $y=(y_{ij})\in\R^m$ back to $z=(z_1,\dots,z_n)\in\R^n$ by averaging over the $q$ shifts:
+\begin{equation}\label{eq:center-pullback}
+ z_i=-1+\frac{s}{q}\sum_{j=0}^{q-1}y_{ij},\qquad 1\le i\le n.
+\end{equation}
+Write $w_i=a_i q+r_i$ with $a_i\in\Z$ and $0\le r_i<q$, so that $x_{ij}=a_i$ for $0\le j<q-r_i$ and $x_{ij}=a_i+1$ for $q-r_i\le j<q$, and $\sum_{j=0}^{q-1}x_{ij}=q a_i+r_i=w_i$ (Hermite's floor identity \cite[Section~3.2]{GKP94}). Note that $v_i-(-1+(s/q)\sum_{j=0}^{q-1}x_{ij})=v_i+1-\beta w_i\in[0,\beta)$, while Cauchy--Schwarz gives $|q^{-1}\sum_{j=0}^{q-1}(x_{ij}-y_{ij})|^2\le q^{-1}\sum_{j=0}^{q-1}|x_{ij}-y_{ij}|^2$. By the triangle inequality in $\rho_2$, for $x=x(v)$ and its matched center $y$,
+\[
+ \rho_2(v,z)\le\beta+s\norm{x-y}\le\beta+s\Bigl(\sqrt{1/4+2\tau}+\sqrt{\tau}\Bigr).
+\]
+From $\sqrt{1/4+2\tau}\le 1/2+\sqrt{2\tau}$ and $s<\gamma+\beta<2+1/8<3$, we bound the excess above $\gamma/2$ strictly:
+\begin{align*}
+ \beta+s\Bigl(\sqrt{1/4+2\tau}+\sqrt{\tau}\Bigr)-\frac{\gamma}{2}
+ &\le\frac{3}{2}\beta+s(1+\sqrt{2})\sqrt{\tau}
+ <\frac{3}{2}\beta+3(1+\sqrt{2})\sqrt{\tau}\\
+ &=\left(\frac{3}{16}+\frac{3(1+\sqrt{2})}{64}\right)\varepsilon<\varepsilon,
+\end{align*}
+since $3/16+3(1+\sqrt{2})/64<0.31<1$. Every $v\in V$ lies in the \emph{open} $\rho_2$-ball of radius $\gamma/2+\varepsilon$ around the corresponding $z$, which proves both the closed-ball and open-ball statements simultaneously. For the entropy factor, $\beta=\varepsilon/8$ and $\varepsilon<1$ give $B\le 16/\varepsilon+2<18/\varepsilon$, so
+\[
+ \log\frac{eB}{\tau}\le\log\frac{18\cdot 4096\,e}{\varepsilon^3}=\log(73728\,e)+3\log(1/\varepsilon)\le C'\log(e/\varepsilon),
+\]
+and $CR\le C''d\log(e/\varepsilon)$ follows.
+\end{proof}
+
+\section{Integer gap energy, conditional sampling, and sign stability}\label{sec:gap}
+
+From here through Section~\ref{sec:cover}, fix integers $m\ge 1,\ B\ge 2,\ d\ge 1$, a nonempty set $W\subseteq\{0,\dots,B\}^m$ whose strictly shattered test collections all have size at most $d$, and a parameter $0<\tau<1/8$ with $R=d\log(eB/\tau)$. For any probability distribution $P$ on $W$ and a random vector $X\sim P$, put
+\[
+ m_P=\E_P X\in[0,B]^m,\qquad V(P)=\E_P\norm{X-m_P}^2,
+\]
+and write $Q\le L P$ whenever another probability distribution $Q$ on $W$ obeys $Q(x)\le L P(x)$ for every $x\in W$. Given a reference vector $u=(u_1,\dots,u_m)\in[0,B]^m$, select for each coordinate $1\le i\le m$ an integer $k_i\in\{0,\dots,B-1\}$ satisfying $k_i\le u_i\le k_i+1$, and define
+\begin{equation}\label{eq:ci-gi-def}
+ c_i=k_i+\frac{1}{2},\qquad
+ g_i(y)=(y-k_i)(y-k_i-1)=(y-c_i)^2-\frac{1}{4}.
+\end{equation}
+On $\Z$, the quadratic $g_i(y)$ is nonnegative and equals zero if and only if $y\in\{k_i,k_i+1\}$. Its coordinate average under $P$ defines the integer gap functional
+\begin{equation}\label{eq:Gc-identity}
+ G_c(P)=\E_P\left[\frac{1}{m}\sum_{i=1}^m g_i(X_i)\right]
+ =\E_P\norm{X-c}^2-\frac{1}{4}
+ =V(P)-\frac{1}{4}+\norm{m_P-c}^2.
+\end{equation}
+
+\subsection{One-dimensional gap-variance estimate}\label{subsec:1d}
+
+In one coordinate, any excess of $\E g_i(Y)$ beyond a small multiple of $(u_i-c_i)^2$ must show up either as a shift of the mean $\E Y$ away from $u_i$ or as pairs of independent draws separated by at least $2$.
+
+\begin{lemma}[One-dimensional gap estimate]\label{lem:1d}
+Fix an integer $k$, a real number $u\in[k,k+1]$, the midpoint $c=k+1/2$, and $g(y)=(y-k)(y-k-1)$. Let $Y,Y'$ be independent and identically distributed integer-valued random variables with finite second moment, mean $z=\E Y$, and non-adjacent pair energy
+\[
+ J=\E\bigl[(Y-Y')^2\ind_{\{|Y-Y'|\ge 2\}}\bigr].
+\]
+For every $\lambda>0$, there exists a constant $C_\lambda>0$ depending only on $\lambda$ such that
+\begin{equation}\label{eq:1d-gap}
+ \E g(Y)\le\lambda(u-c)^2+C_\lambda\bigl(J+(z-u)^2\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Because $2\Var(Y)=\E[(Y-Y')^2]=\Prb(|Y-Y'|=1)+J$ and the event $|Y-Y'|=1$ requires $Y$ and $Y'$ to have opposite parity, setting $p_{\mathrm{odd}}=\Prb(Y\notin 2\Z)$ gives $\Prb(|Y-Y'|=1)\le 2p_{\mathrm{odd}}(1-p_{\mathrm{odd}})\le 1/2$, so $\Var(Y)\le 1/4+J/2$. When $|z-u|\ge 1/8$, we combine $\E g(Y)=\Var(Y)-1/4+(z-c)^2\le J/2+(z-c)^2$ with $|z-c|\le |z-u|+|u-c|\le |z-u|+1/2\le 5|z-u|$ to obtain $\E g(Y)\le J/2+25(z-u)^2$.
+
+Assume now that $|z-u|<1/8$, which implies $|z-c|\le |z-u|+1/2<5/8$. On $\Z$, the inequality $|y-c|<5/2$ holds only for $y\in\{k-1,k,k+1,k+2\}$, and $g(k)=g(k+1)=0$. For any integer $y$ with $|y-c|\ge 5/2$, we have $(y-y')^2\ind_{\{|y-y'|\ge 2\}}\ge(y-y')^2-1$ for all $y'\in\Z$, and $|y-z|\ge |y-c|-5/8\ge\frac{3}{4}|y-c|$, so conditioning on $Y=y$ gives
+\begin{align*}
+ \E\bigl[(y-Y')^2\ind_{\{|y-Y'|\ge 2\}}\bigr]
+ &\ge\E[(y-Y')^2]-1
+ \ge(y-z)^2-1\\
+ &\ge\frac{9}{16}(y-c)^2-\frac{4}{25}(y-c)^2
+ >\frac{1}{4}(y-c)^2>\frac{1}{4}g(y).
+\end{align*}
+On the event $\{|Y-c|\ge 5/2\}$, expectation over $Y$ bounds the far-tail contribution by $\E[g(Y)\ind_{\{|Y-c|\ge 5/2\}}]\le 4J$. At the two remaining integers $k-1$ and $k+2$, we have $g(k-1)=g(k+2)=2$, so $g(Y)\ind_{\{Y\in\{k-1,k+2\}\}}\le 2(k-Y)_++2(Y-k-1)_+$. Set $l=\E(k-Y)_+$ and $r=\E(Y-k-1)_+$, so that
+\begin{equation}\label{eq:1d-split}
+ \E g(Y)\le 4J+2(l+r).
+\end{equation}
+
+To bound $l$ and $r$ in terms of $J$ and $|z-u|$, note that $(Y'-k)_+-(k-Y')_+=Y'-k$ has mean $z-k$, so $\E(Y'-k)_+=l+z-k$. Whenever $k-Y>0$ and $Y'-k>0$, integrality of $Y$ and $Y'$ gives $Y\le k-1$ and $Y'\ge k+1$, so $Y'-Y=(k-Y)+(Y'-k)\ge 2$ and $(Y'-Y)^2\ge 4(k-Y)(Y'-k)$ by $(s+t)^2\ge 4st$. By taking expectations over $\{Y\le k-1,\,Y'\ge k+1\}$ and repeating the symmetric argument around $k+1$ via $\E(k+1-Y')_+=r+k+1-z$ on $\{Y\ge k+2,\,Y'\le k\}$, we arrive at
+\begin{equation}\label{eq:crossing-lr}
+ J\ge 4l(l+z-k),\qquad J\ge 4r(r+k+1-z).
+\end{equation}
+If $|u-c|\le 1/4$, then $u-k\ge 1/4$ and $k+1-u\ge 1/4$, so $|z-u|<1/8$ ensures $z-k>1/8$ and $k+1-z>1/8$. From \eqref{eq:crossing-lr} and $l,r\ge 0$, we immediately get $l\le 2J$ and $r\le 2J$, and \eqref{eq:1d-split} becomes $\E g(Y)\le 12J$.
+
+In the complementary case $|u-c|>1/4$, we have $(u-c)^2>1/16$, while $u\in[k,k+1]$ implies $z-k\ge -|z-u|$ and $k+1-z\ge -|z-u|$. From $4l^2-4|z-u|l\le J$ we get $(2l-|z-u|)^2\le J+|z-u|^2$, so $l\le |z-u|+\frac{1}{2}\sqrt{J}$, and the same bound holds for $r$. By \eqref{eq:1d-split},
+\[
+ \E g(Y)\le 4J+4|z-u|+2\sqrt{J}.
+\]
+The elementary bound $a\le\eta+a^2/(4\eta)$ at $\eta=\lambda/32$ applied to $a=4|z-u|$ and $a=2\sqrt{J}$ gives $4|z-u|+2\sqrt{J}\le\frac{\lambda}{16}+\frac{128}{\lambda}(z-u)^2+\frac{32}{\lambda}J<\lambda(u-c)^2+\frac{128}{\lambda}(J+(z-u)^2)$, which proves \eqref{eq:1d-gap}.
+\end{proof}
+
+\subsection{Sauer prefix sampling and the gap-energy bound}\label{subsec:sauer}
+
+We next turn the non-adjacent pair energies $J_i$ across all $m$ coordinates into opposite-sign disagreements on randomly drawn threshold tests. Adjoin to the $m(B-1)$ real tests $(i,t)$ ($1\le i\le m$ and $1\le t<B$) a single \emph{dummy test} $t_{\mathrm{dum}}$ on which every row $x\in W$ is assigned the strict outcome $+$ (and no row realizes $-$). A \emph{signed test} is a pair $(\tau_*,\sigma)$ consisting of a real or dummy test $\tau_*$ and a binary sign $\sigma\in\{+,-\}$ (restricted to $\sigma=+$ when $\tau_*=t_{\mathrm{dum}}$). Suppose that for each $x\in W$ we are given a probability distribution $K_x$ supported on signed tests $(\tau_*,\sigma)$ that $x$ itself realizes. Given an initial law $P_0$ on $W$, draw $X\sim P_0$ and conditionally i.i.d.\ signed tests $T_1,T_2,\dots\sim K_X$. After observing the prefix $(T_1,\dots,T_j)$ ($j\ge 0$), let $Y^{(j)}$ be drawn from the conditional law of $X$ given $(T_1,\dots,T_j)$, conditionally independent of $X$ and of $T_{j+1}$, and define
+\begin{equation}\label{eq:bj-def}
+ b_j=\Prb\bigl(Y^{(j)}\text{ realizes the sign opposite to }X\text{ on }T_{j+1}\bigr).
+\end{equation}
+On the dummy test no row realizes $-$, so any contribution to $b_j$ comes strictly from real tests where one of $X,Y^{(j)}$ lies strictly above the threshold and the other strictly below.
+
+\begin{lemma}[Sauer prefix conflict bound]\label{lem:prefix}
+For every $\theta\in(0,1)$, there exists an integer $L=\lceil C_\theta d\rceil$ with $C_\theta>0$ depending only on $\theta$ such that for any law $P_0$ on $W$ and any family of consistent kernels $(K_x)_{x\in W}$, at least one index $j\in\{0,\dots,L-1\}$ satisfies $b_j\le\theta$.
+\end{lemma}
+
+\begin{proof}
+Fix $L\ge d$ and draw $T_1,\dots,T_L\sim K_X$ conditionally i.i.d.\ given $X\sim P_0$. Write $\tau(T_1,\dots,T_L)$ for the underlying sequence of $L$ (unsigned) tests and $\sigma(T_1,\dots,T_L)\in\{+,-\}^L$ for the sequence of signs realized by $X$. For each subset $A\subseteq\{1,\dots,L\}$ of cardinality $j=|A|<L$, exchangeability of $(T_1,\dots,T_L)$ given $X$ implies that the joint law of $(X,(T_a)_{a\in A},(T_a)_{a\notin A})$ matches that of $(X,(T_1,\dots,T_j),(T_{j+1},\dots,T_L))$. Draw $Y_A$ from the conditional distribution of $X$ given $(T_a)_{a\in A}$, conditionally independent of $(X,(T_a)_{a\notin A})$. Every row in the support of this conditional law realizes $(T_a)_{a\in A}$, so $Y_A$ realizes $\sigma_a(T_1,\dots,T_L)$ for every $a\in A$.
+
+Conditionally on $(T_a)_{a\in A}$ and the pair $(X,Y_A)$, the remaining $L-j$ draws $(T_a)_{a\notin A}$ are still i.i.d.\ with distribution $K_X$. If $h(X,Y_A)$ denotes the $K_X$-probability that $Y_A$ realizes the sign opposite to $X$ on a fresh test, then $\E[h(X,Y_A)]=b_j$, and Jensen's inequality gives
+\[
+ \Prb\bigl(Y_A\text{ realizes }-\sigma_a(T_1,\dots,T_L)\text{ for all }a\notin A\bigr)
+ =\E\bigl[h(X,Y_A)^{L-j}\bigr]\ge b_j^{L-j}.
+\]
+Whenever this event occurs, the row $Y_A\in W$ realizes on $\tau(T_1,\dots,T_L)$ the strict binary pattern in $\{+,-\}^L$ that agrees with $\sigma(T_1,\dots,T_L)$ on $A$ and disagrees on $\{1,\dots,L\}\setminus A$. Including $A=\{1,\dots,L\}$ (witnessed with probability $1$ by $X$ itself), these $2^L$ target patterns are pairwise distinct elements of $\{+,-\}^L$. Let $N_{\mathrm{pat}}(T_1,\dots,T_L)$ be the total number of strict binary patterns in $\{+,-\}^L$ realized by rows of $W$ on $\tau(T_1,\dots,T_L)$. If $b_j>\theta$ held for all $0\le j<L$, summing the probabilities of these indicator events over all $A\subseteq\{1,\dots,L\}$ would give
+\begin{equation}\label{eq:pat-lower}
+ \E\bigl[N_{\mathrm{pat}}(T_1,\dots,T_L)\bigr]
+ \ge 1+\sum_{j=0}^{L-1}\binom{L}{j}b_j^{L-j}
+ >(1+\theta)^L.
+\end{equation}
+
+On the other hand, for any fixed $L$-tuple of tests $(\tau_1,\dots,\tau_L)$, let $\Sigma\subseteq\{+,-\}^L$ be the set of strict binary sign patterns realized on $(\tau_1,\dots,\tau_L)$ by rows of $W$ (rows taking the value $*$ on one or more $\tau_r$ are omitted from $\Sigma$). Any index set $I\subseteq\{1,\dots,L\}$ shattered by the binary set system $\Sigma$ in the sense of Vapnik--Chervonenkis corresponds to $|I|$ tests that are strictly shattered by $W$ ($I$ contains no dummy test and no two copies of the same real test), so $\Sigma$ has VC dimension at most $d$. By the Sauer--Shelah lemma \cite{VC,Sauer,Shelah}, $|\Sigma|\le\sum_{a=0}^d\binom{L}{a}\le(eL/d)^d$ deterministically, so $\E[N_{\mathrm{pat}}(T_1,\dots,T_L)]\le(eL/d)^d$. Against \eqref{eq:pat-lower}, this upper bound requires $(1+\theta)^L<(eL/d)^d$, which fails once $L=\lceil C_\theta d\rceil$ with $C_\theta$ sufficiently large.
+\end{proof}
+
+Across dyadic shells of $G(x)=m^{-1}\sum_{i=1}^m g_i(x_i)$, Lemmas~\ref{lem:1d} and~\ref{lem:prefix} jointly bound $G_c(P)$ by $\frac{1}{8}\norm{u-c}^2$ plus the mean drift of sublaws of $P$ of bounded Radon--Nikodym density.
+
+\begin{lemma}[Gap-energy bound]\label{lem:gap}
+There exist absolute constants $A,C>0$ such that for every law $P$ on $W$, every $u\in[0,B]^m$ with associated half-integer vector $c$ from \eqref{eq:ci-gi-def}, and every $0<\xi<1$, setting $R_\xi=d\log(eB/\xi)$,
+\begin{equation}\label{eq:gap-lemma}
+ G_c(P)\le\frac{1}{8}\norm{u-c}^2+C\sup_{Q\le\exp(A R_\xi)P}\norm{m_Q-u}^2+\xi.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $x\in W$, each term $g_i(x_i)=(x_i-k_i)(x_i-k_i-1)$ satisfies $0\le g_i(x_i)\le B(B-1)<B^2$, so $0\le G(x)<B^2$. Let $s\in(0,\xi]$ be a small constant multiple of $\xi$ to be chosen at the end of the proof, and partition $W$ into the base level $W_0=\{x\in W:G(x)\le s\}$ and the dyadic shells
+\[
+ W_r=\bigl\{x\in W:2^{r-1}s<G(x)\le 2^r s\bigr\},\qquad 1\le r\le r_{\max}=\lceil\log_2(B^2/s)\rceil,
+\]
+retaining only those indices $r\in\mathcal{R}\subseteq\{0,1,\dots,r_{\max}\}$ with $P(W_r)>0$ (so $1\le |\mathcal{R}|\le 2+\lceil\log_2(B^2/s)\rceil$).
+
+On $W_0$ we perform no test sampling ($j_0=0$) and may set $K_x$ to the point mass at $(t_{\mathrm{dum}},+)$. For each $x\in W\setminus W_0$ we have $G(x)>s>0$, and we define $K_x$ as follows: draw a coordinate $i\in\{1,\dots,m\}$ with probability $g_i(x_i)/(mG(x))$, and then with probability $1/2$ each attempt either threshold $t=x_i-1$ with sign $+$ or threshold $t=x_i+1$ with sign $-$, replacing the draw by $(t_{\mathrm{dum}},+)$ whenever the candidate threshold falls outside $\{1,\dots,B-1\}$. Observe that $x$ always realizes the emitted signed test. For any second row $y\in W$ and any coordinate $i$, if $|x_i-y_i|\le 1$, then $y_i$ satisfies neither $y_i<x_i-1$ nor $y_i>x_i+1$. Conversely, if $y_i-x_i\ge 2$, then $1\le x_i+1\le y_i-1\le B-1$, so $t=x_i+1$ is a valid real threshold on which $y_i>t$ realizes the opposite sign $+$ (while $y_i$ cannot realize $-$ on $x_i-1$ or $t_{\mathrm{dum}}$). By symmetry, when $x_i-y_i\ge 2$ the chain $1\le y_i+1\le x_i-1\le B-1$ makes $t=x_i-1$ valid and $y_i<t$ realizes $-$. For $x\notin W_0$, the $K_x$-probability that $y$ realizes the sign opposite to $x$ equals
+\begin{equation}\label{eq:kx-opp}
+ \frac{1}{2mG(x)}\sum_{i=1}^m g_i(x_i)\ind_{\{|x_i-y_i|\ge 2\}}.
+\end{equation}
+
+Fix $\theta\in(0,1)$ to be chosen shortly, and let $L=\lceil C_\theta d\rceil$ be given by Lemma~\ref{lem:prefix}. On each nonempty shell $r\in\mathcal{R}\setminus\{0\}$, Lemma~\ref{lem:prefix} applied to $P(\cdot\mid W_r)$ gives a prefix length $j_r\in\{0,\dots,L-1\}$ at which the next-step disagreement probability satisfies $b_{j_r,r}\le\theta$. Draw $X\sim P$, record its shell index $r=r(X)\in\mathcal{R}$, and draw $T_1,\dots,T_{j_r}\sim K_X$ conditionally i.i.d.\ given $X$. Write $\omega=(r,T_1,\dots,T_{j_r})$ for the full observation record and $Q_\omega$ for the conditional distribution of $X$ given $\omega$, so that $\E_\omega Q_\omega=P$.
+
+Let $J_i(Q_\omega)=\E_{(Y,Y')\sim Q_\omega^{\otimes 2}}[(Y_i-Y_i')^2\ind_{\{|Y_i-Y_i'|\ge 2\}}]$. Whenever two integers $x_i,y_i$ satisfy $|x_i-y_i|\ge 2$, Cauchy--Schwarz gives $(x_i-c_i)^2+(y_i-c_i)^2\ge\frac{1}{2}(x_i-y_i)^2$, so
+\[
+ g_i(x_i)+g_i(y_i)=(x_i-c_i)^2+(y_i-c_i)^2-\frac{1}{2}
+ \ge\frac{1}{2}(x_i-y_i)^2-\frac{1}{8}(x_i-y_i)^2
+ >\frac{1}{3}(x_i-y_i)^2.
+\]
+Conditionally on $\omega$, two independent draws $Y,Y'\sim Q_\omega$ are exchangeable. On any shell $r\in\mathcal{R}\setminus\{0\}$ with $a=2^{r-1}s$, every $x\in W_r$ obeys $a<G(x)\le 2a$, so \eqref{eq:kx-opp} gives
+\[
+ \E\left[\frac{1}{m}\sum_{i=1}^m J_i(Q_\omega)\,\Big|\,r\right]
+ \le 6\,\E\left[\frac{1}{m}\sum_{i=1}^m g_i(Y_i)\ind_{\{|Y_i-Y_i'|\ge 2\}}\,\Big|\,r\right]
+ \le 6\cdot 4a\,b_{j_r,r}
+ \le 24\theta a
+ \le 24\theta\,\E[G(X)\mid r].
+\]
+If $P(W_0)>0$, the same symmetry bound gives $\E[m^{-1}\sum_{i=1}^m J_i(Q_\omega)\mid r=0]\le 6\,\E[G(X)\mid r=0]\le 6s$. Averaging over the occupied shells gives
+\begin{equation}\label{eq:avg-J}
+ \E_\omega\left[\frac{1}{m}\sum_{i=1}^m J_i(Q_\omega)\right]\le 24\theta G_c(P)+6s.
+\end{equation}
+
+To control the density of $Q_\omega$ relative to $P$, introduce a reference probability distribution $\Pi$ on the space of records $\omega$: choose $r\in\mathcal{R}$ uniformly with probability $1/|\mathcal{R}|$, and then draw $j_r$ i.i.d.\ signed tests from the law $\Pi_1$ that assigns mass $1/2$ to $(t_{\mathrm{dum}},+)$ and mass $1/(4m(B-1))$ to each of the $2m(B-1)$ real signed tests. Given $X=x\in W_r$ with $r\ge 1$, the single-step ratio $K_x(\tau_*,\sigma)/\Pi_1(\tau_*,\sigma)$ is at most $1/(1/2)=2$ on $(t_{\mathrm{dum}},+)$, and at most $\frac{B^2/(2ms)}{1/(4m(B-1))}=\frac{2B^2(B-1)}{s}\le\frac{2B^3}{s}$ on every real signed test because $g_i(x_i)\le B^2$ and $G(x)>s$. Since $2\le 4B^3/s$ and $j_r\le L$, every $x\in\operatorname{supp}P$ and every record $\omega$ satisfy
+\[
+ \frac{\Prb(\omega\mid X=x)}{\Pi(\omega)}\le |\mathcal{R}|\left(\frac{4B^3}{s}\right)^L
+ \le\bigl(2+\lceil\log_2(B^2/s)\rceil\bigr)\left(\frac{4B^3}{s}\right)^L.
+\]
+Write $p(\omega)=\sum_{x\in\operatorname{supp}P}P(x)\Prb(\omega\mid X=x)$ for the marginal law of $\omega$, and call $\omega$ \emph{atypical} if $p(\omega)<(s/B^2)\Pi(\omega)$, so the total probability of atypical records satisfies $\Prb(\omega\text{ is atypical})<(s/B^2)\sum_\omega\Pi(\omega)=s/B^2$. On every typical record $\omega$, Bayes' rule bounds the posterior density for all $x\in\operatorname{supp}P$ by
+\[
+ \frac{Q_\omega(x)}{P(x)}=\frac{\Prb(\omega\mid X=x)}{p(\omega)}
+ \le\frac{B^2}{s}\bigl(2+\lceil\log_2(B^2/s)\rceil\bigr)\left(\frac{4B^3}{s}\right)^L.
+\]
+For $P(x)=0$ we have $Q_\omega(x)=0$ directly. Once $\theta$ and the constant ratio $s/\xi$ are fixed below, $L=\lceil C_\theta d\rceil$ makes the logarithm of the right-hand side at most $A R_\xi$ for an absolute constant $A>0$, so $Q_\omega\le e^{A R_\xi}P$ holds for every typical $\omega$. Write $T$ for the supremum in \eqref{eq:gap-lemma}. Since $\norm{m_{Q_\omega}-u}^2\le B^2$ on atypical records, $\E_\omega\norm{m_{Q_\omega}-u}^2\le T+(s/B^2)B^2=T+s$.
+
+Apply Lemma~\ref{lem:1d} with $\lambda=1/16$ to coordinate $i$ under each $Q_\omega$, average over $1\le i\le m$, and take expectations over $\omega$. Because $\E_\omega G_c(Q_\omega)=G_c(P)$, inserting \eqref{eq:avg-J} gives
+\[
+ G_c(P)\le\frac{1}{16}\norm{u-c}^2+C_{1/16}\bigl(24\theta G_c(P)+7s+T\bigr).
+\]
+Fix $\theta\in(0,1)$ so that $24 C_{1/16}\theta\le 1/2$, and then fix $s=\min\{\xi,\,(14 C_{1/16})^{-1}\xi\}$, after which subtracting $\frac{1}{2}G_c(P)$ from both sides and multiplying by $2$ gives \eqref{eq:gap-lemma} with $C=2C_{1/16}$.
+\end{proof}
+
+\subsection{Variance reduction and threshold sign stability}\label{subsec:stability}
+
+We use Lemma~\ref{lem:gap} in two ways. The first gives a bounded-density change of measure reducing excess variance. The second controls threshold signs for laws supported in a ball, provided a variance lower bound persists under further changes of measure.
+
+\begin{lemma}[Variance reduction and sign stability]\label{lem:stability}
+There exist absolute constants $a_0\in(0,1)$ and $C_0\ge 1$ such that the following two statements hold for $R=d\log(eB/\tau)$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+\item \emph{Variance reduction.} If a law $P$ on $W$ satisfies $V(P)=1/4+D$ with $D\ge\tau$, then there exists a law $P'\le e^{C_0 R}P$ satisfying $V(P')\le 1/4+(1-a_0)D$.
+\item \emph{Sign stability.} Let $u\in[0,B]^m$ with half-integer vector $c$ from \eqref{eq:ci-gi-def}, and let $P$ be a law on $W$ supported on $\{x\in W:\norm{x-u}^2\le 1/4+D\}$ with $D\ge\tau$. Suppose that for some $K\ge 0$, every law $Q\le e^{(K+C_0)R}P$ satisfies $V(Q)\ge 1/4$. Then $\norm{u-c}^2\le C_0 D$, and for every law $P'\le e^{KR}P$ there exist error radii $e_1,\dots,e_m\in[0,10B]$ satisfying
+\begin{equation}\label{eq:ei-avg}
+ \frac{1}{m}\sum_{i=1}^m e_i^2\le C_0 D
+\end{equation}
+such that whenever $1\le i\le m$ and $t\in\{1,\dots,B-1\}$ obey $|c_i-t|>e_i$, a random draw $X\sim P'$ realizes on $(i,t)$ the same strict binary sign as $c_i-t$ with $P'$-probability at least $1/8$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $\zeta\in(0,1)$ be a small absolute constant to be fixed below, and set $\xi=\zeta\tau$ in Lemma~\ref{lem:gap}. Because $R_\xi=d\log(eB/(\zeta\tau))\le(1+\log(1/\zeta))R$, we can choose $C_1=C_1(\zeta)\ge 1$ so that $A R_\xi\le C_1 R$. Consider first any law $P_0$ on $W$ satisfying $V(P_0)\ge 1/4$ and $\norm{m_Q-u}^2\le r$ for all $Q\le e^{C_1 R}P_0$, where $r\ge 0$. From \eqref{eq:Gc-identity} and $V(P_0)\ge 1/4$, we have $\norm{m_{P_0}-c}^2\le G_c(P_0)$, while $P_0\le e^{C_1 R}P_0$ gives $\norm{m_{P_0}-u}^2\le r$. By $(a+b)^2\le 2a^2+2b^2$, we obtain $\norm{u-c}^2\le 2r+2G_c(P_0)$, and plugging this bound into \eqref{eq:gap-lemma} at $\xi=\zeta\tau$ gives $G_c(P_0)\le\frac{1}{4}r+\frac{1}{4}G_c(P_0)+Cr+\zeta\tau$, so
+\begin{equation}\label{eq:Gc-master}
+ \norm{u-c}^2\le 2r+2G_c(P_0),\qquad
+ G_c(P_0)\le C_2 r+2\zeta\tau,
+\end{equation}
+with an absolute constant $C_2=\frac{4}{3}(C+1/4)$ independent of $\zeta$.
+
+For part~(i), take $u=m_P$ and fix a constant $\eta\in(0,1)$ to be chosen shortly. Define $E_0=\{x\in W:\norm{x-u}^2\le 1/4+(1+\eta)D\}$. Since $\E_P\norm{X-u}^2=1/4+D$ and $D\le B^2$, Markov's inequality gives
+\[
+ P(E_0)\ge 1-\frac{1/4+D}{1/4+(1+\eta)D}=\frac{\eta D}{1/4+(1+\eta)D}\ge\frac{\eta\tau}{3B^2},
+\]
+because $D\ge\tau$ and $1/4+(1+\eta)D<3B^2$ for $B\ge 2$. Let $P_0=P(\cdot\mid E_0)$ be the conditioned law. Once $\eta$ and $\zeta$ are fixed, choosing $C_0\ge C_1+\log(3/\eta)+2$ ensures that $Q\le e^{C_1 R}P_0$ implies $Q\le(3B^2/(\eta\tau))e^{C_1 R}P\le e^{C_0 R}P$. If every $Q\le e^{C_1 R}P_0$ had $V(Q)>1/4+(1-\eta)D$, then for all such $Q$ the support bound on $E_0$ would give
+\[
+ \norm{m_Q-u}^2=\E_Q\norm{X-u}^2-V(Q)<\bigl(1/4+(1+\eta)D\bigr)-\bigl(1/4+(1-\eta)D\bigr)=2\eta D.
+\]
+From \eqref{eq:Gc-master} applied to $P_0$ at $r=2\eta D$ (note $V(P_0)>1/4+(1-\eta)D\ge 1/4$) and $G_c(P_0)\ge V(P_0)-1/4>(1-\eta)D$ via \eqref{eq:Gc-identity}, we would get
+\[
+ (1-\eta)D<G_c(P_0)\le 2C_2\eta D+2\zeta\tau\le(2C_2\eta+2\zeta)D.
+\]
+Choose $\eta\in(0,1/2)$ and $\zeta\in(0,1)$ so that $2C_2\eta+2\zeta\le 1/2\le 1-\eta$. This rules out the preceding inequality, so some $P'\le e^{C_1 R}P_0\le e^{C_0 R}P$ satisfies $V(P')\le 1/4+(1-a_0)D$ with $a_0=\eta$.
+
+For part~(ii), enforce $C_0\ge C_1$ with the same $\zeta$ fixed above, and let $P'\le e^{KR}P$. Every $Q\le e^{C_1 R}P'$ then obeys $Q\le e^{(K+C_0)R}P$, so $V(Q)\ge 1/4$ by hypothesis, and the support condition $\norm{x-u}^2\le 1/4+D$ on $P$ (and thus on $Q$) gives $\norm{m_Q-u}^2=\E_Q\norm{X-u}^2-V(Q)\le D$. Set $P_0=P'$ and $r=D$ in \eqref{eq:Gc-master} to get $G_c(P')\le(C_2+2\zeta)D$ and $\norm{u-c}^2\le(2+2C_2+4\zeta)D$.
+
+For each coordinate $1\le i\le m$, write $G_i=\E_{P'}g_i(X_i)\ge 0$ and $b_i=(m_{P'})_i-c_i$. By \eqref{eq:Gc-identity}, we have $m^{-1}\sum_{i=1}^m b_i^2=\norm{m_{P'}-c}^2\le G_c(P')$, so
+\[
+ \frac{1}{m}\sum_{i=1}^m(G_i+b_i^2)\le 2G_c(P')\le 2(C_2+2\zeta)D.
+\]
+Consider first coordinates with $G_i+b_i^2\le 1/64$, and clamp $X_i\in\Z$ to $\{k_i,k_i+1\}$ via $\tilde{X}_i=\min\{\max\{X_i,k_i\},k_i+1\}$. Pointwise on $\Z$, we have $|X_i-\tilde{X}_i|=(k_i-X_i)_++(X_i-k_i-1)_+\le(X_i-k_i)(X_i-k_i-1)=g_i(X_i)$ and $\tilde{X}_i-c_i=\ind_{\{X_i\ge k_i+1\}}-1/2$. Triangle inequality gives
+\[
+ \left|P'(X_i\ge k_i+1)-\frac{1}{2}\right|
+ =\bigl|\E_{P'}[\tilde{X}_i-c_i]\bigr|
+ \le |\E_{P'}[X_i-c_i]|+\E_{P'}|X_i-\tilde{X}_i|
+ \le |b_i|+G_i\le\frac{1}{8}+\frac{1}{64}=\frac{9}{64},
+\]
+so both $P'(X_i\ge k_i+1)\ge 23/64>1/8$ and $P'(X_i\le k_i)=1-P'(X_i\ge k_i+1)\ge 23/64>1/8$. In this case we set $e_i=0$: for any integer $t\in\{1,\dots,B-1\}$, if $t<c_i$ then $t\le k_i$ and $\{X_i>t\}\supseteq\{X_i\ge k_i+1\}$, while if $t>c_i$ then $t\ge k_i+1$ and $\{X_i<t\}\supseteq\{X_i\le k_i\}$, so the same-sign probability exceeds $1/8$ on both sides.
+
+When instead $G_i+b_i^2>1/64$, set $e_i=2\sqrt{G_i+1/4}$. Since $G_i+1/4=\E_{P'}[(X_i-c_i)^2]\le B^2$, we have $e_i\le 2B\le 10B$, and $e_i^2=4G_i+1<4G_i+64(G_i+b_i^2)\le 68(G_i+b_i^2)$. Markov's inequality gives
+\[
+ P'(|X_i-c_i|\ge e_i)\le\frac{\E_{P'}[(X_i-c_i)^2]}{e_i^2}=\frac{G_i+1/4}{4(G_i+1/4)}=\frac{1}{4}.
+\]
+On the event $\{|X_i-c_i|<e_i\}$ of $P'$-probability at least $3/4\ge 1/8$, any threshold $t$ satisfying $|c_i-t|>e_i$ guarantees that $X_i-t=(X_i-c_i)+(c_i-t)$ is nonzero and shares the sign of $c_i-t$. Since $e_i^2\le 68(G_i+b_i^2)$ for every $1\le i\le m$, we have $m^{-1}\sum_{i=1}^m e_i^2\le 136(C_2+2\zeta)D$, and taking $C_0\ge\max\{2+2C_2+4\zeta,\,136(C_2+2\zeta)\}$ finishes part~(ii).
+\end{proof}
+
+\section{Asymmetric center counting without logarithmic loss}\label{sec:centers}
+
+We next bound the number of pairwise $\sqrt{\sigma}$-separated half-integer centers that can simultaneously support distributions on $W$ enjoying hereditary conditional sign stability.
+
+\begin{proposition}[Center counting]\label{prop:centers}
+There exist absolute constants $K_0,K_1,\delta_0>0$ with the following property. Let $\tau\le\sigma\le B^2$, and let $\mathcal{I}$ be a finite index set in which each $h\in\mathcal{I}$ is paired with a half-integer center $c^h\in\{1/2,3/2,\dots,B-1/2\}^m$ and a probability distribution $P_h$ on $W$, such that $\norm{c^h-c^{h'}}^2>\sigma$ for all distinct $h,h'\in\mathcal{I}$. Suppose that for every $h\in\mathcal{I}$ and every event $E\subseteq W$ defined by specifying strict binary signs on finitely many tests (including $E=W$), whenever $P_h(E)\ge e^{-K_1 R}$ there exist error radii $e_{h,E,1},\dots,e_{h,E,m}\in[0,10B]$ satisfying
+\begin{equation}\label{eq:hyp-err}
+ \frac{1}{m}\sum_{i=1}^m e_{h,E,i}^2\le\delta_0\sigma
+\end{equation}
+such that under $P_h(\cdot\mid E)$, for every $1\le i\le m$ and $t\in\{1,\dots,B-1\}$ with $|c_i^h-t|>e_{h,E,i}$, the event that $X$ realizes on $(i,t)$ the same strict binary sign as $c_i^h-t$ has conditional probability at least $1/8$. Then $|\mathcal{I}|\le e^{K_0 R}$.
+\end{proposition}
+
+The proof of Proposition~\ref{prop:centers} occupies Subsections~\ref{subsec:table}--\ref{subsec:unbalanced}. If $|\mathcal{I}|>e^{K_0 R}$, we discard excess elements and work with a subset (still denoted $\mathcal{I}$) of cardinality
+\begin{equation}\label{eq:Mk-def}
+ M=\lceil e^{K_0 R}\rceil,\qquad k=\lceil C_h\log M\rceil,
+\end{equation}
+where $C_h\ge 1$ is an absolute constant to be fixed in Subsection~\ref{subsec:balanced} before $K_0$ and $K_1$. Once $C_h$ and $K_0$ are chosen, we set $K_1$ large enough that $8^{-2k}\ge e^{-K_1 R}$, which ensures that every event $E$ with $P_h(E)\ge 8^{-2k}$ fulfills $P_h(E)\ge e^{-K_1 R}$ and admits an error profile obeying \eqref{eq:hyp-err}.
+
+\subsection{Random coordinate table and test-pattern functional}\label{subsec:table}
+
+Before counting sign patterns, we replace $\{1,\dots,m\}$ by a coordinate table of dimension-free length $N$ so that the total pool of candidate tests becomes polynomial in $B/\tau$ and $k$.
+
+\begin{lemma}[Sampled coordinate table]\label{lem:table}
+Given any $\delta\in(0,1)$ and $C_h\ge 1$, assume $\delta_0\le\delta/8$. If $C_N=C_N(\delta,C_h)>0$ is chosen sufficiently large and $N=\lceil C_N(eB/\tau)^4 k\rceil$, there exists a sequence of coordinates $(i_1,\dots,i_N)\in\{1,\dots,m\}^N$ (with repetitions permitted) satisfying two conditions:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item Every pair of distinct indices $h,h'\in\mathcal{I}$ satisfies $N^{-1}\sum_{\ell=1}^N |c_{i_\ell}^h-c_{i_\ell}^{h'}|^2>\sigma/2$.
+\item Every $h\in\mathcal{I}$ and every event $E\subseteq W$ defined by specifying strict binary signs on at most $2k$ table tests $(i_\ell,t)$ ($1\le\ell\le N$ and $1\le t<B$) with $P_h(E)\ge 8^{-2k}$ satisfy $N^{-1}\sum_{\ell=1}^N e_{h,E,i_\ell}^2\le\delta\sigma$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For every $h\in\mathcal{I}$ and every event $E\subseteq W$ specified by strict signs on ambient tests with $P_h(E)\ge 8^{-2k}$, fix an error vector $(e_{h,E,i})_{i=1}^m\in[0,10B]^m$ satisfying both \eqref{eq:hyp-err} and the sign condition in Proposition~\ref{prop:centers}. Draw $I_1,\dots,I_N$ independently and uniformly from $\{1,\dots,m\}$.
+
+Fix distinct $h,h'\in\mathcal{I}$ and set $Z_\ell=|c_{I_\ell}^h-c_{I_\ell}^{h'}|^2/B^2\in[0,1]$, so $\mu_Z=\E Z_\ell=\norm{c^h-c^{h'}}^2/B^2>\sigma/B^2$. Convexity of $z\mapsto e^{-sz}$ on $[0,1]$ at $s=\log 2$ gives the bounded-variable moment bound \cite{Hoeffding63,BLM13} $e^{-sZ_\ell}\le 1-(1-e^{-s})Z_\ell=1-\frac{1}{2}Z_\ell$, so $\E e^{-sZ_\ell}\le e^{-\mu_Z/2}$, and Markov's inequality gives
+\begin{align*}
+ \Prb\left(\frac{1}{N}\sum_{\ell=1}^N |c_{I_\ell}^h-c_{I_\ell}^{h'}|^2\le\frac{\sigma}{2}\right)
+ &\le\Prb\left(\sum_{\ell=1}^N Z_\ell\le\frac{N\mu_Z}{2}\right)\\
+ &\le e^{(s/2)N\mu_Z}e^{-N\mu_Z/2}
+ \le\exp\left(-\frac{1-\log 2}{2}\frac{N\sigma}{B^2}\right).
+\end{align*}
+
+For property~(2), notice that an event on the table of length at most $2k$ is completely determined by an unordered subset $\mathcal{S}\subseteq\{1,\dots,N\}\times\{1,\dots,B-1\}\times\{+,-\}$ of size $|\mathcal{S}|\le 2k$. Fix $h\in\mathcal{I}$ and such a subset $\mathcal{S}$, and let $L(\mathcal{S})\subseteq\{1,\dots,N\}$ be the set of table slots appearing in $\mathcal{S}$, so $|L(\mathcal{S})|\le 2k$. Reveal $(I_\ell)_{\ell\in L(\mathcal{S})}$ first. This fixes the ambient event $E=\bigcap_{(\ell,t,\varepsilon)\in\mathcal{S}}\{X\text{ realizes }\varepsilon\text{ on }(I_\ell,t)\}$. If $P_h(E)<8^{-2k}$, no bound is required. Otherwise $(e_{h,E,i})_{i=1}^m$ is fixed, and because $e_{h,E,i}\le 10B$, the revealed slots contribute at most
+\[
+ \frac{1}{N}\sum_{\ell\in L(\mathcal{S})}e_{h,E,I_\ell}^2
+ \le\frac{200 k B^2}{N}
+ \le\frac{200\tau^4}{C_N e^4 B^2}
+ \le\frac{\delta\sigma}{2}
+\]
+as soon as $C_N\ge 400/(e^4\delta)$ (using $\tau\le\sigma$ and $\tau<1<B$). Conditionally on $(I_\ell)_{\ell\in L(\mathcal{S})}$, the unrevealed coordinates $(I_\ell)_{\ell\notin L(\mathcal{S})}$ remain i.i.d.\ uniform on $\{1,\dots,m\}$. Put $W_\ell=e_{h,E,I_\ell}^2/(100B^2)\in[0,1]$ for $\ell\notin L(\mathcal{S})$, so $\E W_\ell\le\delta_0\sigma/(100B^2)\le\delta\sigma/(800B^2)$. From $e^{sW_\ell}\le 1+(e^s-1)W_\ell$ at $s=\log 2$ ($e^s-1=1$) we get $\E e^{sW_\ell}\le\exp(\delta\sigma/(800B^2))$, so
+\[
+ \Prb\left(\frac{1}{N}\sum_{\ell\notin L(\mathcal{S})}e_{h,E,I_\ell}^2>\frac{\delta\sigma}{2}\,\Big|\,(I_\ell)_{\ell\in L(\mathcal{S})}\right)
+ \le\exp\left(-\frac{4\log 2-1}{800}\frac{\delta N\sigma}{B^2}\right).
+\]
+
+There are $\binom{M}{2}<M^2$ pairs of centers and at most $M\sum_{j=0}^{2k}\binom{2NB}{j}$ choices of $(h,\mathcal{S})$. Because $\log M\le k$, the logarithm of the total number of bad events is at most $C'\bigl(k+k\log(eNB/k)\bigr)\le C''k\bigl(\log C_N+\log(eB/\tau)\bigr)$, while on the exponent side $N\sigma/B^2\ge C_N e^4(B^2/\tau^3)k\ge C_N e^4(B/\tau)^2 k$. For $C_N=C_N(\delta,C_h)$ large enough, the union bound drops strictly below $1$.
+\end{proof}
+
+Fix a coordinate table $(i_1,\dots,i_N)$ from Lemma~\ref{lem:table}. To lighten notation, we index table slots directly by $i\in\{1,\dots,N\}$, writing $c_i^h$ and $e_{h,E,i}$ for the values at the ambient coordinate recorded in slot $i$. The table supports $n_*=N(B-1)$ table tests $(i,t)$ ($1\le i\le N$ and $1\le t<B$). Since distinct slots pointing to the same ambient coordinate with the same threshold cannot be strictly shattered together, every collection of table tests strictly shattered by $W$ still has cardinality at most $d$.
+
+Call a pair $\bigl(H,(E_h)_{h\in H}\bigr)$ an \emph{admissible state} if $H$ is a nonempty subset of $\mathcal{I}$ and each $h\in H$ carries an event $E_h\subseteq W$ formed by sequentially imposing at most $C_h\log(M/|H|)$ strict sign conditions on table tests, each step having conditional probability at least $1/8$ under $P_h$ given the preceding conditions. In every admissible state, $|H|\ge 1$ ensures $C_h\log(M/|H|)\le C_h\log M\le k$, so $P_h(E_h)\ge 8^{-k}$. The initial state $\bigl(\mathcal{I},(W)_{h\in\mathcal{I}}\bigr)$ is admissible because $\log(M/|\mathcal{I}|)=0$.
+
+Given an admissible state $H$ (suppressing $(E_h)_{h\in H}$ from the notation when clear), let $U(H)$ be the set of table tests $(i,t)$ on which $\{c_i^h-t:h\in H\}$ takes both positive and negative values (since $c_i^h$ is a half-integer and $t$ is an integer, $c_i^h-t$ is never zero). For each subset $S\subseteq U(H)$ of size $s=|S|\le k$, let $a_S(H)$ denote the number of strict binary patterns $b\in\{+,-\}^S$ for which there exists at least one $h\in H$ satisfying
+\begin{equation}\label{eq:witness-def}
+ P_h\bigl(E_h\cap\{X\text{ realizes }b\text{ on }S\}\bigr)\ge 8^{-(k+s)},
+\end{equation}
+where $\{X\text{ realizes }b\text{ on }S\}$ requires a single row $X\in W$ to realize all $s$ signs of $b$ simultaneously. Any $h\in H$ fulfilling \eqref{eq:witness-def} is called a \emph{witness} for $(S,b)$ in $H$. Because the threshold $8^{-(k+s)}$ is measured under the unconditioned law $P_h$, narrowing $E_h$ to a sub-event $E_h'\subseteq E_h$ on a subfamily $H'\subseteq H$ can only shrink the set of witnessed patterns: whenever $S\subseteq U(H')\subseteq U(H)$, every pattern counted in $a_S(H')$ is already counted in $a_S(H)$. Throughout the induction we put $a_S(H)=0$ when $S\not\subseteq U(H)$. This convention omits such sets from $F(H)$ even if some members of $H$ meet the probability threshold on $S$.
+
+Fix an absolute constant $C_s\ge 1$ such that $(es/d)^d\le(3/2)^{s/2}$ whenever $s\ge C_s d$, and then choose $C_q\ge 1$ large enough that for
+\begin{equation}\label{eq:FH-def}
+ F(H)=\sum_{\substack{S\subseteq U(H)\\ |S|\le k}}\left(\frac{a_S(H)}{(3/2)^{|S|}}\right)^q,\qquad
+ q=\bigl\lceil C_q\log(en_*/d)\bigr\rceil,
+\end{equation}
+we have $(en_*/d)(3/2)^{-q/2}\le 1/2$. Enforce $K_0\ge C_s$ so that $k\ge C_h K_0 R\ge C_s d$. By the Sauer--Shelah lemma \cite{Sauer,Shelah} applied to strict binary patterns on $S$ (exactly as in the proof of Lemma~\ref{lem:prefix}), $a_S(H)\le(es/d)^d\le(3/2)^{s/2}$ for every $S$ with $s=|S|\ge C_s d$, and $\binom{n_*}{s}\le(en_*/s)^s$ gives $\binom{n_*}{s}((3/2)^{-s/2})^q\le\bigl((en_*/s)(3/2)^{-q/2}\bigr)^s\le 2^{-s}$. For $1\le s<C_s d$ we use the trivial bound $a_S(H)\le 2^s$ and $s\log(en_*/s)\le C_s d\log(en_*/d)$, while $s=0$ contributes $(a_\varnothing(H))^q=1$. Thus every admissible state $H$ satisfies
+\begin{equation}\label{eq:FH-upper}
+ F(H)\le\exp\bigl(C_{\mathrm{pat}} d\log(en_*/d)\bigr),\qquad
+ \sum_{\substack{S\subseteq U(H)\\ |S|=k}}\left(\frac{a_S(H)}{(3/2)^k}\right)^q\le 2^{-k},
+\end{equation}
+for an absolute constant $C_{\mathrm{pat}}>0$ independent of $K_0$.
+
+\subsection{Dyadic median gaps and balanced splits}\label{subsec:balanced}
+
+We prove by strong induction on $l=|H|\ge 1$ that every admissible state obeys
+\begin{equation}\label{eq:FH-ind}
+ F(H)\ge |H|^\alpha
+\end{equation}
+for a small absolute exponent $\alpha\in(0,1/4]$ to be fixed below. When $l=1$, the empty set $S=\varnothing$ is witnessed by the unique $h\in H$ because $P_h(E_h)\ge 8^{-k}$, so $a_\varnothing(H)=1$ and $F(H)\ge 1=1^\alpha$. Take the smallest integer $l>1$, if any exists, for which some admissible state $H$ of size $|H|=l$ fails \eqref{eq:FH-ind}, so every admissible state of size strictly below $l$ satisfies \eqref{eq:FH-ind}.
+
+Write $\Prb_H$ and $\E_H$ for probability and expectation under the uniform distribution on $H$. For each table slot $i\in\{1,\dots,N\}$, take $z_i$ to be the lower median of the multiset $(c_i^h)_{h\in H}$, i.e., the entry of rank $\lceil l/2\rceil$ in increasing order, so both $\Prb_H(c_i^h\ge z_i)\ge 1/2$ and $\Prb_H(c_i^h\le z_i)\ge 1/2$. Notice that $c_i^h-z_i$ is always an integer in $\{-(B-1),\dots,B-1\}$. For each triple $(i,\omega,r)$ consisting of $i\in\{1,\dots,N\}$, a sign $\omega\in\{-1,+1\}$, and a dyadic integer $r\in\{1,2,4,\dots,2^{\lfloor\log_2 B\rfloor}\}$, put $D_h=\omega(c_i^h-z_i)\in\Z$ and define
+\begin{equation}\label{eq:pab-def}
+ p(i,\omega,r)=\Prb_H(D_h\ge r),\qquad
+ a(i,\omega,r)=\Prb_H(D_h>r/2),\qquad
+ b(i,\omega,r)=\Prb_H(e_{h,E_h,i}>r/16).
+\end{equation}
+Because $r/2>0$, any $h$ with $D_h>r/2$ satisfies $\omega(c_i^h-z_i)>0$, which occurs with $\Prb_H$-probability at most $1/2$ by the median choice of $z_i$, so $p\le a\le 1/2$. Denote by $\sum^*$ the weighted sum over all triples $(i,\omega,r)$ with weight $r^2/N$. We claim that
+\begin{equation}\label{eq:dyadic-sums}
+ \sum{}^* p\ge c_1\sigma,\qquad
+ \sum{}^* a\le 5\sum{}^* p,\qquad
+ \sum{}^* b\le C_1\delta\sigma
+\end{equation}
+for absolute constants $c_1,C_1>0$. For the first estimate in \eqref{eq:dyadic-sums}, minimizing $u\mapsto\E_H|c_i^h-u|^2$ at the mean $\bar{c}_i=\E_H c_i^h$ and applying property~(1) of Lemma~\ref{lem:table} across the $l(l-1)\ge l^2/2$ ordered distinct pairs in $H$ gives
+\[
+ \E_H\left[\frac{1}{N}\sum_{i=1}^N |c_i^h-z_i|^2\right]
+ \ge\E_H\left[\frac{1}{N}\sum_{i=1}^N |c_i^h-\bar{c}_i|^2\right]
+ =\frac{1}{2l^2}\sum_{h\ne h'}\frac{1}{N}\sum_{i=1}^N |c_i^h-c_i^{h'}|^2
+ >\frac{1}{2}\cdot\frac{1}{2}\cdot\frac{\sigma}{2}=\frac{\sigma}{8}.
+\]
+Every nonzero integer $\Delta=|c_i^h-z_i|\in\{1,\dots,B-1\}$ satisfies $\sum_{r\le\Delta}r^2>(\Delta/2)^2=\Delta^2/4$, so averaging over $h\in H$ and $1\le i\le N$ gives $\sum^* p>\sigma/32$. For the second estimate, integrality of $D_h$ gives $D_h>1/2\iff D_h\ge 1$ at $r=1$ (so $a(i,\omega,1)=p(i,\omega,1)$), while for even $r\ge 2$ we have $a(i,\omega,r)\le\Prb_H(D_h\ge r/2)=p(i,\omega,r/2)$ with $r^2=4(r/2)^2$, so the terms with $r\ge 2$ contribute at most $4\sum^* p$. The $r=1$ terms contribute at most $\sum^* p$, giving $\sum^* a\le 5\sum^* p$. For the third estimate, summing $r^2$ over dyadic $r<16 e_{h,E_h,i}$ gives at most $\frac{4}{3}(16 e_{h,E_h,i})^2$ per direction $\omega$, and since each $E_h$ specifies at most $k\le 2k$ table tests with $P_h(E_h)\ge 8^{-k}\ge 8^{-2k}$, property~(2) of Lemma~\ref{lem:table} bounds $\sum^* b$ by $\frac{2048}{3}\delta\sigma$.
+
+Discard every triple $(i,\omega,r)$ at which $p=0$ or $a>Ap$ or $b>p/4$, where $A\ge 20$ is fixed so that $\frac{5}{A}\sum^* p\le\frac{1}{4}\sum^* p$, and require $\delta$ to be small enough that $4C_1\delta\sigma\le\frac{1}{4}c_1\sigma\le\frac{1}{4}\sum^* p$. The retained triples then still satisfy $\sum_{\mathrm{ret}}^* p\ge\frac{1}{2}\sum^* p\ge\frac{1}{2}c_1\sigma$. Partition the retained triples into dyadic probability buckets $t\le p(i,\omega,r)<2t$ with $t=2^{-m_*}$ ($m_*\ge 1$), and write $W_t$ for the total $r^2/N$-weight of bucket $t$. Since $\alpha\le 1/4$, the geometric series $\sum_{m_*\ge 1}(2^{-m_*})^{1-\alpha}\le\sum_{m_*\ge 1}2^{-3m_*/4}$ is bounded by a universal constant, and
+\[
+ \frac{1}{2}c_1\sigma\le\sum_{\mathrm{ret}}{}^* p\le 2\sum_t W_t t
+ \le 2\Bigl(\max_t W_t t^\alpha\Bigr)\sum_t t^{1-\alpha}.
+\]
+At least one bucket $t=2^{-m_*}$ has total weight $W_0=W_t$ satisfying
+\begin{equation}\label{eq:bucket-weight}
+ W_0 t^\alpha\ge c_2\sigma
+\end{equation}
+for an absolute constant $c_2>0$. Fix such a bucket $t$.
+
+Every triple $(i,\omega,r)$ in bucket $t$ induces a separating table test $j_*=(i,t_*)$ between the \emph{small side} $\{h\in H:D_h\ge r\}$ and the \emph{large side} $\{h\in H:D_h\le r/2\}$. Specifically, set $t_*=z_i+\frac{1}{2}\omega$ when $r=1$, set $t_*=z_i+\frac{3}{2}\omega$ when $r=2$, and when $r\ge 4$ (so $3r/4\in\Z$) obtain $t_*$ by rounding the half-integer $z_i+\frac{3}{4}\omega r$ to either of its two adjacent integers $z_i+\frac{3}{4}\omega r\pm\frac{1}{2}$. Because $p>0$, some $h_1\in H$ has $D_{h_1}\ge r$ while $z_i$ itself equals $c_i^{h_0}$ for some $h_0\in H$. For each such dyadic $r$, the number $t_*$ is an integer lying strictly between $c_i^{h_0}$ and $c_i^{h_1}$, so $t_*\in\{1,\dots,B-1\}$, and a direct check shows
+\begin{equation}\label{eq:thresh-margin}
+ \omega(c_i^h-t_*)\ge\frac{r}{8}\quad\text{whenever }D_h\ge r,\qquad
+ \omega(t_*-c_i^h)\ge\frac{r}{8}\quad\text{whenever }D_h\le\frac{r}{2}.
+\end{equation}
+Thus $j_*=(i,t_*)$ belongs to $U(H)$, and on both sides $|c_i^h-t_*|\ge r/8>r/16$.
+
+Let $t_0\in(0,1/4)$ be a small absolute threshold to be chosen in Subsection~\ref{subsec:unbalanced} (depending only on $A$), and fix $C_h\ge\max\{1/\log 2,\,1/\log(1/(1-t_0))\}$. Consider first the \emph{balanced case} $t\ge t_0$. Pick any single triple $(i,\omega,r)$ in bucket $t$ with associated test $j_*=(i,t_*)$, and form the two subfamilies
+\[
+ H_1=\bigl\{h\in H:D_h\ge r,\ e_{h,E_h,i}\le r/16\bigr\},\qquad
+ H_2=\bigl\{h\in H:D_h\le r/2,\ e_{h,E_h,i}\le r/16\bigr\}.
+\]
+Because $b\le p/4$ and $t_0\le t\le p\le a\le 1/2$, we have $|H_1|\ge(p-b)l\ge\frac{3}{4}t_0 l$ and $|H_1|\le pl\le l/2$, while $|H_2|\ge(1-a-b)l\ge(1-\frac{1}{2}-\frac{1}{8})l=\frac{3}{8}l$ and $|H_2|\le(1-p)l\le(1-t_0)l$. For each $h\in H_1$ (respectively $h\in H_2$), adjoin to $E_h$ the strict sign condition on $j_*$ matching the sign of $\omega$ (respectively $-\omega$). By \eqref{eq:thresh-margin} and $e_{h,E_h,i}\le r/16$, Proposition~\ref{prop:centers}'s hypothesis guarantees conditional probability at least $1/8$, while $|H_1|\le l/2$ and $|H_2|\le(1-t_0)l$ increase $C_h\log(M/|\cdot|)$ by at least $1$, so both $H_1$ and $H_2$ are admissible states of sizes strictly between $0$ and $l$.
+
+Choose $\alpha\in(0,1/4]$ small enough (depending on $t_0$) that $(3t_0/4)^\alpha+(3/8)^\alpha\ge 3/2$. By the induction hypothesis on $H_1$ and $H_2$,
+\begin{equation}\label{eq:bal-lower}
+ F(H_1)+F(H_2)\ge |H_1|^\alpha+|H_2|^\alpha\ge\frac{3}{2}l^\alpha>\frac{3}{2}F(H).
+\end{equation}
+On the other hand, every center in $H_1$ has the same sign on $j_*$, and every center in $H_2$ has the opposite sign, so $U(H_1)\cup U(H_2)\subseteq U(H)\setminus\{j_*\}$. For each $S\subseteq U(H)\setminus\{j_*\}$ with $s=|S|\le k$, set $u=a_S(H)$ and put $y=a_S(H_2)$ (zero if $S\not\subseteq U(H_2)$) and $z=a_S(H_1)$ (zero if $S\not\subseteq U(H_1)$). Monotonicity under narrowing events gives $u\ge\max(y,z)$. When $s<k$, the opposite signs on $j_*$ built into the new events of $H_1$ and $H_2$ give $y+z$ distinct witnessed patterns on $S\cup\{j_*\}$ in $H$ at threshold $8^{-(k+s+1)}$, so $a_{S\cup\{j_*\}}(H)\ge y+z$. Since $(y+z)/(3/2)\ge\frac{2}{3}\cdot 2\min(y,z)\ge\min(y,z)$ and $u\ge\max(y,z)$, we have
+\begin{equation}\label{eq:split-q}
+ y^q+z^q\le u^q+\left(\frac{a_{S\cup\{j_*\}}(H)}{3/2}\right)^q,\qquad s<k.
+\end{equation}
+When we divide \eqref{eq:split-q} by $(3/2)^{sq}$ and sum over all $S\subseteq U(H)\setminus\{j_*\}$ with $|S|<k$, each $S$ pairs with $S\cup\{j_*\}$ injectively inside $F(H)$, while on $|S|=k$ we bound $(y^q+z^q)/(3/2)^{kq}\le 2(u/(3/2)^k)^q$ and apply the second inequality of \eqref{eq:FH-upper}. Thus $F(H_1)+F(H_2)\le F(H)+2\cdot 2^{-k}$. Because $F(H)\ge a_\varnothing(H)^q=1$ and $k\ge 3$, we have $F(H)+2^{1-k}\le\frac{5}{4}F(H)$, which conflicts with \eqref{eq:bal-lower}.
+
+\subsection{Unbalanced splits and preselected witnesses}\label{subsec:unbalanced}
+
+Assume now that $t<t_0$ (with $2At_0\le 1/2$). For any triple $\tau_{\mathrm{tr}}=(i,\omega,r)$ in bucket $t$ with separating test $j_*=(i,t_*)$, define the small and large subfamilies asymmetrically by
+\[
+ H_{\mathrm{sm}}(\tau_{\mathrm{tr}})=\bigl\{h\in H:D_h\ge r,\ e_{h,E_h,i}\le r/16\bigr\},\qquad
+ H_{\mathrm{lg}}(\tau_{\mathrm{tr}})=\bigl\{h\in H:D_h\le r/2\bigr\}.
+\]
+On $H_{\mathrm{sm}}(\tau_{\mathrm{tr}})$ we adjoin the $\omega$-sign condition on $j_*$ to each $E_h$ (conditional probability $\ge 1/8$), while on $H_{\mathrm{lg}}(\tau_{\mathrm{tr}})$ we leave all events $E_h$ \emph{unchanged}. Note that $p>0$ implies $p\ge 1/l$, so $|H_{\mathrm{sm}}(\tau_{\mathrm{tr}})|\ge(p-b)l\ge\frac{3}{4}pl\ge\max\{\frac{3}{4}tl,\,3/4\}$ and integrality gives $|H_{\mathrm{sm}}(\tau_{\mathrm{tr}})|\ge 1$, while $|H_{\mathrm{sm}}(\tau_{\mathrm{tr}})|\le pl\le l/2$ grants the $+1$ condition budget $C_h\log 2\ge 1$. For the large branch, $1\le(1-2At)l\le(1-Ap)l\le(1-a)l=|H_{\mathrm{lg}}(\tau_{\mathrm{tr}})|\le(1-p)l<l$, and keeping $E_h$ unchanged preserves admissibility because $\log(M/|H_{\mathrm{lg}}(\tau_{\mathrm{tr}})|)>\log(M/l)$. Both branches are admissible states of sizes strictly smaller than $l$, so the induction hypothesis applies to every triple in bucket $t$:
+\[
+ F\bigl(H_{\mathrm{lg}}(\tau_{\mathrm{tr}})\bigr)+F\bigl(H_{\mathrm{sm}}(\tau_{\mathrm{tr}})\bigr)
+ \ge l^\alpha\bigl((1-2At)^\alpha+(3t/4)^\alpha\bigr).
+\]
+Because $0<\alpha\le 1/4$ and $0<t<t_0$, we have $(3t/4)^\alpha\ge\frac{3}{4}t^\alpha$ and $(1-2At)^\alpha\ge 1-2At$. For $t_0=t_0(A)\in(0,1/(4A))$ small enough that $2At^{1-\alpha}\le 2At^{3/4}\le\frac{1}{4}$ across $0<t<t_0$, the uniform constant $c_3=1/2>0$ is independent of $\alpha\in(0,1/4]$ (so we may fix $t_0$ and $C_h$ \emph{before} $\alpha$) and satisfies
+\begin{equation}\label{eq:unbal-lower}
+ F\bigl(H_{\mathrm{lg}}(\tau_{\mathrm{tr}})\bigr)+F\bigl(H_{\mathrm{sm}}(\tau_{\mathrm{tr}})\bigr)
+ \ge l^\alpha(1+c_3 t^\alpha)>F(H)+c_3 l^\alpha t^\alpha.
+\end{equation}
+
+Now draw a random triple $\mathcal{T}=(I,\Omega,R_*)$ from bucket $t$ with probability proportional to its weight $R_*^2/N$ (normalizing by $W_0$), and write $J_*=(I,T_*)$ for its associated table test. For a uniformly chosen $h\in H$, each triple in bucket $t$ satisfies $\Prb_H(h\notin H_{\mathrm{lg}}(\tau_{\mathrm{tr}}))=a\le Ap<2At$, so Fubini's theorem gives $\E_H[\Prb_{\mathcal{T}}(h\notin H_{\mathrm{lg}}(\mathcal{T}))]\le 2At$. By Markov's inequality, the deterministic core
+\[
+ H'=\bigl\{h\in H:\Prb_{\mathcal{T}}\bigl(h\notin H_{\mathrm{lg}}(\mathcal{T})\bigr)\le\sqrt{t}\bigr\}
+\]
+has size $|H'|\ge(1-2A\sqrt{t})l$ (shrink $t_0$ if needed so $2A\sqrt{t_0}\le 1/2$ and $|H'|\ge 1$).
+
+Before sampling $\mathcal{T}$, fix for every $S\subseteq U(H)$ with $s=|S|<k$ and every pattern $b\in\{+,-\}^S$ counted in $a_S(H)$ a deterministic witness $h=h(S,b)\in H$ satisfying \eqref{eq:witness-def}, choosing $h(S,b)\in H'$ whenever at least one witness for $(S,b)$ belongs to $H'$. Put $E^*=E_h\cap\{X\text{ realizes }b\text{ on }S\}$. Since $E_h$ uses at most $k$ table tests and $|S|<k$, the event $E^*$ specifies at most $2k-1$ table tests and has $P_h(E^*)\ge 8^{-(k+s)}\ge 8^{-2k}$, so property~(2) of Lemma~\ref{lem:table} guarantees $N^{-1}\sum_{i=1}^N e_{h,E^*,i}^2\le\delta\sigma$. Over all triples in bucket $t$, the sum of $(r^2/N)\ind_{\{e_{h,E^*,i}>r/16\}}$ is at most $\frac{2048}{3}\delta\sigma$, and normalizing by the bucket weight $W_0$ via \eqref{eq:bucket-weight} gives
+\[
+ \Prb_{\mathcal{T}}\bigl(e_{h,E^*,I}>R_*/16\bigr)\le\frac{2048\,\delta\sigma}{3W_0}\le C'\delta t^\alpha.
+\]
+Whenever $h=h(S,b)\in H'$, a union bound shows that $\mathcal{T}$ fails the combined event $\{h\in H_{\mathrm{lg}}(\mathcal{T}),\,e_{h,E^*,I}\le R_*/16\}$ with probability at most $\sqrt{t}+C'\delta t^\alpha$. Conversely, when that combined event holds, \eqref{eq:thresh-margin} gives $|c_I^h-T_*|\ge R_*/8>e_{h,E^*,I}$, so under $P_h(\cdot\mid E^*)$ the row $X$ realizes the $-\Omega$-sign of the large side on $J_*$ with conditional probability at least $1/8$. When $J_*\notin S$, since $P_h(E^*)\ge 8^{-(k+s)}$, the product probability is at least $8^{-(k+s+1)}$ and $h$ witnesses the extended pattern $(b,\text{large-side sign})$ on $S\cup\{J_*\}$ in $H$.
+
+Let $L_S(\mathcal{T})$ denote the number of patterns $b$ counted in $u=a_S(H)$ for which either $(S,b)$ has no witness in $H'$ or its preselected witness $h(S,b)\in H'$ fails $\{h\in H_{\mathrm{lg}}(\mathcal{T}),\,e_{h,E^*,I}\le R_*/16\}$. Set $y=a_S(H_{\mathrm{lg}}(\mathcal{T}))$ and $z=a_S(H_{\mathrm{sm}}(\mathcal{T}))$, so $u\ge\max(y,z)$ for all $S\subseteq U(H)$ with $|S|\le k$. Whenever $s=|S|<k$ and $J_*\notin S$ (note $U(H_{\mathrm{lg}}(\mathcal{T}))\cup U(H_{\mathrm{sm}}(\mathcal{T}))\subseteq U(H)\setminus\{J_*\}$), the $z$ patterns witnessed in $H_{\mathrm{sm}}(\mathcal{T})$ extend to $S\cup\{J_*\}$ in $H$ with the small-side sign $\Omega$ (thanks to the extra condition adjoined to $H_{\mathrm{sm}}$), while at least $u-L_S(\mathcal{T})$ patterns extend to $S\cup\{J_*\}$ in $H$ with the opposite large-side sign $-\Omega$, so
+\[
+ a_{S\cup\{J_*\}}(H)\ge z+u-L_S(\mathcal{T}).
+\]
+If $L_S(\mathcal{T})\le u/2$, then $z+u-L_S(\mathcal{T})\ge z+u/2\ge\frac{3}{2}z$ because $u\ge z$, so \eqref{eq:split-q} still holds with no extra error term. If instead $L_S(\mathcal{T})>u/2$, then $2u^{q-1}L_S(\mathcal{T})>u^q\ge z^q$, so
+\begin{equation}\label{eq:no-q-loss}
+ y^q+z^q\le u^q+\left(\frac{a_{S\cup\{J_*\}}(H)}{3/2}\right)^q+2u^{q-1}L_S(\mathcal{T})
+\end{equation}
+holds in both regimes without any factor of $q$ multiplying $u^{q-1}L_S(\mathcal{T})$.
+
+Write $u'=a_S(H')$ (with $u'=0$ if $S\not\subseteq U(H')$), where $H'$ carries the unchanged events $(E_h)_{h\in H'}$. At most $u-u'$ of the patterns counted in $u$ lack a witness in $H'$. Indeed, for $S\subseteq U(H')$ there are exactly $u'$ patterns with such a witness, whereas for $S\not\subseteq U(H')$ we use the trivial upper bound $u-u'=u$ on the number without one. Our preselection rule and the preceding probability estimate therefore give $\E_{\mathcal{T}}[L_S(\mathcal{T})]\le(u-u')+u(\sqrt{t}+C'\delta t^\alpha)$. On the deterministic part, $u^{q-1}(u-u')\le u^q-(u')^q$ for $0\le u'\le u$, so summing $2u^{q-1}(u-u')/(3/2)^{sq}$ over all $S\subseteq U(H)$ with $|S|<k$ contributes at most $2(F(H)-F(H'))$. When $H'=H$, this difference is zero. When $H'$ is a proper subset of $H$, it is an admissible state of size $1\le |H'|<l$, so the induction hypothesis and $F(H)<l^\alpha$ give
+\[
+ F(H')\ge |H'|^\alpha\ge(1-2A\sqrt{t})^\alpha l^\alpha>(1-2A\sqrt{t})F(H),
+\]
+and $2(F(H)-F(H'))\le 4A\sqrt{t}\,F(H)$. We divide \eqref{eq:no-q-loss} by $(3/2)^{sq}$, sum over $S\subseteq U(H)\setminus\{J_*\}$ for $|S|<k$ (extending the nonnegative loss sum over all $|S|<k$), add the $|S|=k$ tail bound $2\cdot 2^{-k}$ from \eqref{eq:FH-upper}, and take expectations over $\mathcal{T}$ to obtain
+\begin{equation}\label{eq:unbal-upper}
+ \E_{\mathcal{T}}\bigl[F\bigl(H_{\mathrm{lg}}(\mathcal{T})\bigr)+F\bigl(H_{\mathrm{sm}}(\mathcal{T})\bigr)\bigr]
+ \le F(H)\bigl(1+(4A+2)\sqrt{t}+2C'\delta t^\alpha\bigr)+2^{1-k}.
+\end{equation}
+
+Compare \eqref{eq:unbal-upper} against \eqref{eq:unbal-lower} using $F(H)<l^\alpha$. Because $\alpha\le 1/4$, we have $\sqrt{t}/t^\alpha\le t^{1/4}<t_0^{1/4}$. Shrink $t_0$ (still depending only on $A$) so that $(4A+2)t_0^{1/4}\le c_3/4$, then fix $C_h$ and $\alpha\in(0,1/4]$ as in Subsection~\ref{subsec:balanced}, and choose $\delta>0$ (and $\delta_0=\delta/8$) so that $2C'\delta\le c_3/4$ along with the earlier requirement $4C_1\delta\le c_1/4$. Notice also that $2t>p\ge 1/l\ge 1/M$, so $t>(2M)^{-1}$. Take $C_h$ large enough that $C_h\log 2\ge 2$ and require $K_0$ large enough that $2^{1-k}\le 2M^{-2}\le(c_3/4)(2M)^{-\alpha}<(c_3/4)l^\alpha t^\alpha$. Then \eqref{eq:unbal-upper} becomes $\E_{\mathcal{T}}[F(H_{\mathrm{lg}})+F(H_{\mathrm{sm}})]<F(H)+\frac{3}{4}c_3 l^\alpha t^\alpha$, which conflicts with \eqref{eq:unbal-lower}. No minimal counterexample $l>1$ exists, and \eqref{eq:FH-ind} holds for all admissible states.
+
+On the initial state $H=\mathcal{I}$ of size $M=\lceil e^{K_0 R}\rceil$, the bounds \eqref{eq:FH-ind} and \eqref{eq:FH-upper} give
+\[
+ \alpha K_0 R\le\log(M^\alpha)\le\log F(\mathcal{I})\le C_{\mathrm{pat}} d\log(en_*/d).
+\]
+Recall that $n_*=N(B-1)$ with $N=\lceil C_N(eB/\tau)^4 k\rceil$ and $k=\lceil C_h\log M\rceil\le C'' K_0 R$. With this upper bound inserted for $n_*/d$, we have
+\[
+ \alpha K_0\log(eB/\tau)\le C_{\mathrm{pat}}\log(en_*/d)\le C'''\bigl(\log(eB/\tau)+\log K_0\bigr),
+\]
+where $\alpha$ and $C'''$ do not depend on $K_0$ (the full non-circular parameter order is $A\to t_0\to C_h\to\alpha\to\delta\to\delta_0\to C_N\to(C_s,C_q)\to K_0\to K_1$). A sufficiently large choice of $K_0$ rules out this inequality and proves Proposition~\ref{prop:centers}.
+
+\section{High-mass balls and finite covering}\label{sec:cover}
+
+\subsection{Finding a high-mass ball via stable mass levels}\label{subsec:mass}
+
+Proposition~\ref{prop:centers} and Lemma~\ref{lem:stability} jointly imply that every probability distribution on $W$ places at least $e^{-CR}$ of its mass on a single ball of squared radius $1/4+2\tau$.
+
+\begin{lemma}[Existence of a high-mass ball]\label{lem:massball}
+There exists an absolute constant $C>0$ such that for every probability distribution $\mu$ on $W$, some point $y\in\R^m$ satisfies
+\begin{equation}\label{eq:massball}
+ \mu\bigl(\{x\in W:\norm{x-y}^2\le 1/4+2\tau\}\bigr)\ge e^{-CR}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix a large absolute constant $L\ge 1$ to be specified in \eqref{eq:L-budget} below, and set $C=L+2$. If every ball of squared radius $1/4+2\tau$ had $\mu$-mass strictly smaller than $e^{-CR}$, then every probability distribution $P$ on $W$ obeying $P\le e^{LR}\mu$ would satisfy
+\begin{equation}\label{eq:var-floor}
+ V(P)>1/4+\tau.
+\end{equation}
+Otherwise $V(P)\le 1/4+\tau$ would imply by Markov's inequality around $y=m_P$ that $P(\norm{X-m_P}^2\le 1/4+2\tau)\ge 1-\frac{1/4+\tau}{1/4+2\tau}=\frac{\tau}{1/4+2\tau}\ge 2\tau\ge e^{-2R}$ (using $\tau<1/8$ and $R\ge\log(eB/\tau)\ge\log(2e/\tau)$), whence $\mu(\norm{X-m_P}^2\le 1/4+2\tau)\ge e^{-(L+2)R}=e^{-CR}$, contrary to assumption.
+
+Choose an absolute constant $L_0>K_0$ to be specified shortly (before $L$), where $K_0,K_1,\delta_0$ are the constants of Proposition~\ref{prop:centers} and $a_0,C_0$ are those of Lemma~\ref{lem:stability}. For each mass threshold $v\in[1/4,1/2]$, define the max-min excess variance profile
+\begin{equation}\label{eq:Dv-def}
+ D(v)=\max_{\substack{S\subseteq W\\ \mu(S)\ge v}}\,\min_{\substack{P(S)=1\\ P\le e^{L_0 R}\mu}}\bigl(V(P)-1/4\bigr).
+\end{equation}
+Because $W$ is finite, there are finitely many subsets $S\subseteq W$ with $\mu(S)\ge v$ (for instance $S=W$), and on each such $S$ the conditioned law $\mu(\cdot\mid S)$ obeys $\mu(\cdot\mid S)\le v^{-1}\mu\le 4\mu\le e^{L_0 R}\mu$, so the inner feasible set is a nonempty compact subset of the probability simplex on which the continuous functional $P\mapsto V(P)-1/4$ attains its minimum. Note that $D(v)$ is nonincreasing in $v$, and for $L\ge L_0$ we have $\tau<D(v)\le B^2$ across $[1/4,1/2]$ by \eqref{eq:var-floor}.
+
+Subdivide $[1/4,1/2]$ into $J=\lceil\log_2(B^2/\tau)\rceil+1$ equal subintervals of length $b=1/(4J)$. At least one subinterval $[v-b,v]\subseteq[1/4,1/2]$ must satisfy $D(v-b)\le 2D(v)$, since otherwise $D(1/4)>2^J D(1/2)>2^J\tau\ge 2B^2$ would violate $D(1/4)\le B^2$. Fix such a level $v$, put $D=D(v)>\tau$, and select a maximizer $S\subseteq W$ attaining $D(v)$ in \eqref{eq:Dv-def}, so $\mu(S)\ge v$ and every law $P$ supported on $S$ with $P\le e^{L_0 R}\mu$ satisfies $V(P)\ge 1/4+D$.
+
+Fix a small absolute constant $\rho\in(0,1/16]$ satisfying
+\begin{equation}\label{eq:rho-cond}
+ 2C_0\rho\le\frac{\delta_0}{16},\qquad
+ \rho+\left(\sqrt{2C_0\rho}+\frac{1}{4}\right)^2\le\frac{1}{2},
+\end{equation}
+and choose an integer $j_0\ge 1$ depending only on $a_0$ and $\rho$ so that $2(1-a_0)^{j_0}\le\rho$. Consider now any subset $S'\subseteq S$ with $\mu(S')\ge v-b$. By definition of $D(v-b)\le 2D$, there exists a law $P^{(0)}$ supported on $S'$ with $P^{(0)}\le e^{L_0 R}\mu$ and $V(P^{(0)})\le 1/4+2D$. Apply Lemma~\ref{lem:stability}(i) iteratively up to $j_0$ times starting from $P^{(0)}$: as long as the current law $P^{(j)}\le e^{(L_0+jC_0)R}\mu$ ($0\le j<j_0$) has excess variance $V(P^{(j)})-1/4\ge\tau$ (which is guaranteed at every step once $L\ge L_0+j_0 C_0$ by \eqref{eq:var-floor}), Lemma~\ref{lem:stability}(i) gives $P^{(j+1)}\le e^{C_0 R}P^{(j)}$ supported on $S'$ that multiplies the excess variance by at most $1-a_0$. Once we stop at the first step where the excess variance drops to at most $\rho D$ (which happens in at most $j_0$ steps because $2(1-a_0)^{j_0}D\le\rho D$), we obtain a law $P_*$ supported on $S'$ with mean $u=m_{P_*}\in[0,B]^m$ obeying
+\begin{equation}\label{eq:Pstar-props}
+ V(P_*)\le 1/4+\rho D,\qquad
+ P_*\le e^{(L_0+j_0 C_0)R}\mu,\qquad
+ \rho D>\tau,
+\end{equation}
+where $\rho D\ge V(P_*)-1/4>\tau$ again follows from \eqref{eq:var-floor}.
+
+Condition $P_*$ on the ball $E_*=\{x\in W:\norm{x-u}^2\le 1/4+2\rho D\}$ to obtain $P_{S'}=P_*(\cdot\mid E_*)$. Markov's inequality gives
+\[
+ P_*(E_*)\ge 1-\frac{1/4+\rho D}{1/4+2\rho D}=\frac{\rho D}{1/4+2\rho D}>\frac{\tau}{1/4+2\tau}\ge e^{-2R},
+\]
+so $P_{S'}\le e^{(L_0+j_0 C_0+2)R}\mu$. Set the density budget
+\begin{equation}\label{eq:L-budget}
+ L=L_0+(j_0+1)C_0+K_1+2.
+\end{equation}
+By \eqref{eq:var-floor}, every law $Q\le e^{(K_1+C_0)R}P_{S'}\le e^{LR}\mu$ satisfies $V(Q)>1/4+\tau>1/4$. Lemma~\ref{lem:stability}(ii) applied to $P_{S'}$ with $K=K_1$ and excess radius $2\rho D>\tau$ shows that the half-integer center $c=c(S')$ associated to $u$ satisfies $\norm{u-c}^2\le 2C_0\rho D$, and that for every event $E\subseteq W$ with $P_{S'}(E)\ge e^{-K_1 R}$, the conditioned law $P'=P_{S'}(\cdot\mid E)\le e^{K_1 R}P_{S'}$ admits error radii in $[0,10B]$ of mean square at most $2C_0\rho D$ witnessing same-sign probability at least $1/8$.
+
+Set $\sigma=D/16$. From $\rho D>\tau$ and $\rho\le 1/16$, we have $\sigma>\tau$, while \eqref{eq:rho-cond} ensures $2C_0\rho D\le\delta_0(D/16)=\delta_0\sigma$. Run the construction above for every $S'\subseteq S$ with $\mu(S')\ge v-b$, and extract a maximal collection $\{(c^h,P_h)\}_{h\in\mathcal{I}}$ among the resulting pairs $(c(S'),P_{S'})$ whose centers satisfy $\norm{c^h-c^{h'}}^2>\sigma$ for all $h\ne h'$. Proposition~\ref{prop:centers} bounds this packing by $|\mathcal{I}|\le e^{K_0 R}$. By maximality, for every $S'\subseteq S$ with $\mu(S')\ge v-b$, its center $c=c(S')$ lies within $\norm{c-c^h}\le\sqrt{\sigma}=\sqrt{D}/4$ of some $h\in\mathcal{I}$, and going back to $P_*$ via $\norm{u-c}\le\sqrt{2C_0\rho D}$ and \eqref{eq:rho-cond} gives
+\[
+ \E_{P_*}\norm{X-c^h}^2=V(P_*)+\norm{u-c^h}^2
+ \le\frac{1}{4}+\rho D+\left(\sqrt{2C_0\rho D}+\frac{\sqrt{D}}{4}\right)^2
+ \le\frac{1}{4}+\frac{D}{2}.
+\]
+Because $P_*$ is supported on $S'$, at least one point of $S'$ belongs to the ball $B_h=\{x\in W:\norm{x-c^h}^2\le 1/4+D/2\}$.
+
+Every subset $S'\subseteq S$ of $\mu$-mass at least $v-b$ meets $\bigcup_{h\in\mathcal{I}}B_h$. Thus $\mu(S\setminus\bigcup_{h\in\mathcal{I}}B_h)<v-b$, and $\mu(S\cap\bigcup_{h\in\mathcal{I}}B_h)>\mu(S)-(v-b)\ge b$. By the pigeonhole principle, some $h\in\mathcal{I}$ satisfies
+\[
+ \mu(S\cap B_h)\ge b\,e^{-K_0 R}=\frac{e^{-K_0 R}}{4\bigl(\lceil\log_2(B^2/\tau)\rceil+1\bigr)}\ge e^{-L_0 R},
+\]
+once $L_0=K_0+4$ (using $4(\lceil\log_2(B^2/\tau)\rceil+1)\le e^{4R}$). The conditioned law $P_{\mathrm{hit}}=\mu(\cdot\mid S\cap B_h)$ is supported on $S$, obeys $P_{\mathrm{hit}}\le e^{L_0 R}\mu$, and has variance $V(P_{\mathrm{hit}})\le\E_{P_{\mathrm{hit}}}\norm{X-c^h}^2\le 1/4+D/2$, which conflicts with the choice of $S$ as a set on which every such law has variance at least $1/4+D$.
+\end{proof}
+
+\subsection{From distributional mass to a uniform cover}\label{subsec:minimax}
+
+We now turn the distributional guarantee of Lemma~\ref{lem:massball} into a finite cover of $W$ at radius $\sqrt{1/4+2\tau}+\sqrt{\tau}$ whose cardinality does not depend on $|W|$ or $m$.
+
+\begin{proof}[Proof of Proposition~\ref{prop:integer}]
+Put $r=\sqrt{1/4+2\tau}$ and $p=e^{-CR}$, where $C$ is the absolute constant of Lemma~\ref{lem:massball}. Coordinatewise projection of any center $y\in\R^m$ onto $[0,B]^m$ never increases $\norm{x-y}$ for $x\in W\subseteq\{0,\dots,B\}^m$. As $y$ varies over $[0,B]^m$, the intersection $\{x\in W:\norm{x-y}\le r\}$ ranges over at most $2^{|W|}$ subsets of the finite set $W$. Pick one representative center $y\in[0,B]^m$ for each realizable subset to form a finite candidate set $\mathcal{Y}\subset[0,B]^m$.
+
+Apply von Neumann's minimax theorem \cite{vN28} to the zero-one payoff matrix $\ind_{\{\norm{x-y}\le r\}}$ indexed by $x\in W$ and $y\in\mathcal{Y}$ (see also \cite{Assouad,Haussler,MV} for related covering estimates). Lemma~\ref{lem:massball} states that for every mixed strategy $\mu$ on $W$, some $y\in\mathcal{Y}$ achieves expected payoff at least $p$. There exists accordingly a probability distribution $\nu$ on $\mathcal{Y}$ such that
+\begin{equation}\label{eq:minimax-nu}
+ \nu\bigl(\{y\in\mathcal{Y}:\norm{x-y}\le r\}\bigr)\ge p\qquad\text{for all }x\in W.
+\end{equation}
+
+To sample simultaneously for all $x\in W$ without paying $\log|W|$, smooth the ball indicator into
+\[
+ f_x(y)=\phi\bigl(\norm{x-y}^2\bigr),\qquad
+ \phi(z)=\left(1-\frac{(z-r^2)_+}{\tau}\right)_+.
+\]
+Because $f_x(y)=1$ whenever $\norm{x-y}\le r$ and $f_x(y)\ge 0$ everywhere, \eqref{eq:minimax-nu} gives $\E_\nu f_x\ge p$ for all $x\in W$. Conversely, $f_x(y)>0$ implies $\norm{x-y}^2<r^2+\tau$, whence $\norm{x-y}<\sqrt{r^2+\tau}\le r+\sqrt{\tau}$. The map $\phi:\R\to[0,1]$ is $(1/\tau)$-Lipschitz.
+
+Draw $N_{\mathrm{cov}}\ge 1$ i.i.d.\ centers $Y_1,\dots,Y_{N_{\mathrm{cov}}}\sim\nu$ and an independent Rademacher vector $(s_1,\dots,s_{N_{\mathrm{cov}}})$ uniform on $\{-1,+1\}^{N_{\mathrm{cov}}}$. With an independent ghost sample $Y_1',\dots,Y_{N_{\mathrm{cov}}}'\sim\nu$ in place of $\E_\nu f_x$, Jensen's inequality and random pairwise swaps of $(Y_j,Y_j')$ give the standard one-sided symmetrization inequality \cite{BLM13,GN16}
+\begin{equation}\label{eq:sym-step}
+ \E\sup_{x\in W}\left(\E_\nu f_x-\frac{1}{N_{\mathrm{cov}}}\sum_{j=1}^{N_{\mathrm{cov}}}f_x(Y_j)\right)
+ \le 2\,\E\sup_{x\in W}\frac{1}{N_{\mathrm{cov}}}\sum_{j=1}^{N_{\mathrm{cov}}}s_j\phi\bigl(\norm{x-Y_j}^2\bigr).
+\end{equation}
+For the one-sided supremum we can apply the contraction argument one coordinate at a time to the $(1/\tau)$-Lipschitz map $\phi$ without assuming $\phi(0)=0$ (compare \cite[Theorem~4.12]{LT91}). Conditionally on $Y_1,\dots,Y_{N_{\mathrm{cov}}}$ and $s_1,\dots,s_{N_{\mathrm{cov}}-1}$, write $a_x$ for the sum of the first $N_{\mathrm{cov}}-1$ terms and $b_x=\norm{x-Y_{N_{\mathrm{cov}}}}^2$. An expectation over $s_{N_{\mathrm{cov}}}\in\{-1,+1\}$ gives
+\begin{align*}
+ \E_{s_{N_{\mathrm{cov}}}}\max_{x\in W}\bigl\{a_x+s_{N_{\mathrm{cov}}}\phi(b_x)\bigr\}
+ &=\frac{1}{2}\max_{x,x'\in W}\bigl\{a_x+a_{x'}+\phi(b_x)-\phi(b_{x'})\bigr\}\\
+ &\le\frac{1}{2}\max_{x,x'\in W}\bigl\{a_x+a_{x'}+\tau^{-1}|b_x-b_{x'}|\bigr\}\\
+ &=\frac{1}{2}\max_{x,x'\in W}\bigl\{a_x+a_{x'}+\tau^{-1}(b_x-b_{x'})\bigr\}\\
+ &=\E_{s_{N_{\mathrm{cov}}}}\max_{x\in W}\bigl\{a_x+s_{N_{\mathrm{cov}}}\tau^{-1}b_x\bigr\},
+\end{align*}
+where the second equality uses symmetry of $a_x+a_{x'}$ under exchanging $x$ and $x'$. By induction across $j=1,\dots,N_{\mathrm{cov}}$ and the expansion $\norm{x-Y_j}^2=\norm{x}^2-2\langle x,Y_j\rangle+\norm{Y_j}^2$ in the normalized inner product $\langle u,v\rangle=m^{-1}\sum_{i=1}^m u_i v_i$, the right-hand side of \eqref{eq:sym-step} is at most
+\[
+ \frac{2}{\tau}\,\E\sup_{x\in W}\left[
+ \norm{x}^2\left(\frac{1}{N_{\mathrm{cov}}}\sum_{j=1}^{N_{\mathrm{cov}}}s_j\right)
+ -2\left\langle x,\frac{1}{N_{\mathrm{cov}}}\sum_{j=1}^{N_{\mathrm{cov}}}s_j Y_j\right\rangle
+ +\frac{1}{N_{\mathrm{cov}}}\sum_{j=1}^{N_{\mathrm{cov}}}s_j\norm{Y_j}^2\right].
+\]
+The third sum is independent of $x$ and has zero mean. Since $\norm{x}\le B$ for $x\in W$ and $\norm{Y_j}\le B$ for $Y_j\in\mathcal{Y}\subset[0,B]^m$, Cauchy--Schwarz gives $\E\bigl|\sum_{j=1}^{N_{\mathrm{cov}}}s_j\bigr|\le\sqrt{N_{\mathrm{cov}}}$ and $\E\bnorm{\sum_{j=1}^{N_{\mathrm{cov}}}s_j Y_j}\le\bigl(\sum_{j=1}^{N_{\mathrm{cov}}}\E\norm{Y_j}^2\bigr)^{1/2}\le B\sqrt{N_{\mathrm{cov}}}$, whence
+\[
+ \E\sup_{x\in W}\left(\E_\nu f_x-\frac{1}{N_{\mathrm{cov}}}\sum_{j=1}^{N_{\mathrm{cov}}}f_x(Y_j)\right)
+ \le\frac{2}{\tau}\left(\frac{B^2}{\sqrt{N_{\mathrm{cov}}}}+\frac{2B^2}{\sqrt{N_{\mathrm{cov}}}}\right)
+ =\frac{6B^2}{\tau\sqrt{N_{\mathrm{cov}}}}.
+\]
+
+Choose $N_{\mathrm{cov}}=\bigl\lceil(12B^2/(p\tau))^2\bigr\rceil$. The expected supremum above is then at most $p/2$, so some deterministic realization $(y_1,\dots,y_{N_{\mathrm{cov}}})\in\mathcal{Y}^{N_{\mathrm{cov}}}$ satisfies $N_{\mathrm{cov}}^{-1}\sum_{j=1}^{N_{\mathrm{cov}}}f_x(y_j)\ge\E_\nu f_x-p/2\ge p/2>0$ simultaneously for every $x\in W$. For each $x\in W$, at least one $y_j$ obeys $f_x(y_j)>0$, so $\norm{x-y_j}<r+\sqrt{\tau}$. Because $d\ge 1$ and $N_{\mathrm{cov}}\le 2\cdot 144 B^4/(p^2\tau^2)=288 B^4 e^{2CR}/\tau^2$, taking logarithms gives
+\[
+ \log N_2(W,r+\sqrt{\tau})\le\log N_{\mathrm{cov}}\le\log 288+4\log B+2\log(1/\tau)+2CR\le C'R,
+\]
+which proves Proposition~\ref{prop:integer}.
+\end{proof}
+
+\section{Matching lower bounds and the universal constant}\label{sec:lower}
+
+\subsection{Perturbed block switching sets}\label{subsec:construct}
+
+Throughout this subsection, fix integers $d\ge 1$ and $m\ge 2$, put $n=dm$, and index the coordinates of $\R^n$ by pairs $(i,j)$ with $1\le i\le d$ and $1\le j\le m$. To keep unnormalized sums distinct from $\rho_2$, write $\norm{u}_2=\bigl(\sum_{i=1}^d\sum_{j=1}^m |u(i,j)|^2\bigr)^{1/2}=\sqrt{n}\,\rho_2(u,0)$ for the standard Euclidean norm on $\R^n$. For each $d$-tuple of switch indices $t=(t_1,\dots,t_d)\in\{0,\dots,m\}^d$, define the block prefix vector $H_t\in\{-1/2,1/2\}^{dm}$ by
+\begin{equation}\label{eq:Ht-def}
+ H_t(i,j)=\begin{cases}
+  1/2,& 1\le j\le t_i,\\
+  -1/2,& t_i<j\le m,
+ \end{cases}
+ \qquad 1\le i\le d,\quad 1\le j\le m.
+\end{equation}
+Set $a=(1-1/m)/2\in[1/4,1/2)$ and form the perturbed switching set
+\begin{equation}\label{eq:Vdm-def}
+ V_{d,m}=\bigl\{H_t+a\omega:\,t\in\{0,\dots,m\}^d,\ \omega\in\{-1,1\}^{dm}\bigr\}\subseteq[-1,1]^{dm}.
+\end{equation}
+Because $a<1/2$, every coordinate $x(i,j)$ of $x=H_t+a\omega\in V_{d,m}$ retains the sign of $H_t(i,j)$, so along each block $i$ the signs of $x(i,1),\dots,x(i,m)$ remain positive up to $t_i$ and negative thereafter, while $\rho_2(x,H_t)=a$ equals $(1-1/m)/2$ identically.
+
+\begin{proof}[Proof of Theorem~\ref{thm:lower}]
+We claim first that $\fat_1(V_{d,m})=d$. Every positive coordinate value in $V_{d,m}$ lies in $\{1/2-a,1/2+a\}$, and every negative coordinate value lies in $\{-1/2-a,-1/2+a\}$. Two values of the same sign differ by at most $2a=1-1/m<1$. If a coordinate $(i,j)$ is $1$-shattered in $V_{d,m}$ with threshold $\alpha_{ij}$, any $x\in V_{d,m}$ satisfying $x(i,j)-\alpha_{ij}\ge 1/2$ and any $x'\in V_{d,m}$ satisfying $\alpha_{ij}-x'(i,j)\ge 1/2$ obey $x(i,j)-x'(i,j)\ge 1>2a$, so $x(i,j)>0$ and $x'(i,j)<0$. Within any single block $i$, two positions $1\le j_1<j_2\le m$ cannot be $1$-shattered together: realizing the pattern $(-,+)$ on $((i,j_1),(i,j_2))$ would require some $x=H_t+a\omega\in V_{d,m}$ to satisfy $x(i,j_1)<0$ and $x(i,j_2)>0$, yet $x(i,j_1)<0$ implies $t_i<j_1<j_2$ and $x(i,j_2)<0$. At most one coordinate from each of the $d$ blocks can belong to a $1$-shattered set, so $\fat_1(V_{d,m})\le d$. Conversely, on the first coordinates $(i,1)$ for $1\le i\le d$ with thresholds $\alpha_{i1}=0$, any sign pattern $\sigma\in\{-1,1\}^d$ is witnessed at margin $1/2+a=1-1/(2m)\ge 3/4>1/2$ by taking $t_i=m$ when $\sigma_i=+1$ and $t_i=0$ when $\sigma_i=-1$, with $\omega(i,1)=\sigma_i$. Thus $\fat_1(V_{d,m})=d$.
+
+To prove the lower bound in \eqref{eq:main-lower}, let $T$ and $\omega$ be drawn independently and uniformly from $\{0,\dots,m\}^d$ and $\{-1,1\}^{dm}$, and let $\mu$ denote the distribution of $X=H_T+a\omega$ on $V_{d,m}$. Fix an arbitrary center $y\in\R^n$ and $0<\varepsilon<1$, and set
+\[
+ r=\frac{1}{2}+\varepsilon,\qquad
+ M=\min\{m,\varepsilon^{-1}\},\qquad
+ \lambda=\frac{M}{m}\in(0,1].
+\]
+Conditioned on $T=t$, put $u=H_t-y\in\R^n$, so $\norm{X-y}_2^2=\norm{u}_2^2+na^2+2a\sum_{\ell=1}^n u_\ell\omega_\ell$. By conditional independence of the $n$ Rademacher coordinates of $\omega$, the sub-Gaussian Rademacher bound $\cosh z\le e^{z^2/2}$ \cite{Hoeffding63,Ver18}, and $2\lambda a^2<2\cdot 1\cdot(1/4)=1/2$, we compute
+\begin{align*}
+ \E\bigl[e^{-\lambda\norm{X-y}_2^2}\mid T=t\bigr]
+ &=e^{-\lambda(na^2+\norm{u}_2^2)}\prod_{\ell=1}^n\cosh(2\lambda a u_\ell)\\
+ &\le e^{-\lambda na^2-\lambda(1-2\lambda a^2)\norm{u}_2^2}
+ \le e^{-\lambda na^2-(\lambda/2)\norm{u}_2^2}.
+\end{align*}
+Whenever $\rho_2(X,y)\le r$, we have $\norm{X-y}_2^2\le nr^2$ and $e^{-\lambda\norm{X-y}_2^2}\ge e^{-\lambda nr^2}$, so Markov's inequality gives
+\begin{equation}\label{eq:ball-cond-t}
+ \Prb\bigl(\rho_2(X,y)\le r\mid T=t\bigr)
+ \le\exp\left(\lambda n(r^2-a^2)-\frac{\lambda}{2}\norm{H_t-y}_2^2\right).
+\end{equation}
+From $\lambda n=dM$ and the bounds $M\varepsilon\le 1,\ \varepsilon<1$, and $M\le m$, the first exponent term is bounded uniformly across $y$ and $t$ by
+\[
+ \lambda n(r^2-a^2)=dM\left(\varepsilon+\varepsilon^2+\frac{1}{2m}-\frac{1}{4m^2}\right)\le\frac{5}{2}d.
+\]
+
+Choose $s=(s_1,\dots,s_d)\in\{0,\dots,m\}^d$ minimizing $\norm{H_s-y}_2$. By the triangle inequality, $\norm{H_t-H_s}_2\le\norm{H_t-y}_2+\norm{H_s-y}_2\le 2\norm{H_t-y}_2$. On block $i$, the vectors $H_t$ and $H_s$ differ by $\pm 1$ on the $|t_i-s_i|$ coordinates between $\min(t_i,s_i)+1$ and $\max(t_i,s_i)$ and coincide elsewhere, so
+\begin{equation}\label{eq:Ht-Hs-l1}
+ \sum_{i=1}^d |t_i-s_i|=\norm{H_t-H_s}_2^2\le 4\norm{H_t-y}_2^2.
+\end{equation}
+Insert \eqref{eq:Ht-Hs-l1} into \eqref{eq:ball-cond-t} and average over $T\sim\mathrm{Unif}(\{0,\dots,m\}^d)$ to factor the bound into $d$ one-dimensional sums:
+\begin{align*}
+ \mu\bigl(B_2(y,r)\bigr)
+ &\le\frac{e^{5d/2}}{(m+1)^d}\prod_{i=1}^d\sum_{k=0}^m e^{-\lambda|k-s_i|/8}\\
+ &\le\left[\frac{e^{5/2}}{m+1}\left(1+\frac{2}{e^{\lambda/8}-1}\right)\right]^d
+ \le\left(\frac{17e^{5/2}}{M}\right)^d,
+\end{align*}
+where the last step uses $1+2/(e^{\lambda/8}-1)\le 1+16/\lambda\le 17/\lambda$ (as $0<\lambda\le 1$) and $\lambda(m+1)=M(m+1)/m>M$. If $N$ closed balls $B_2(y_1,r),\dots,B_2(y_N,r)$ with arbitrary centers $y_j\in\R^n$ cover $V_{d,m}$, subadditivity of $\mu$ gives $1\le N(17e^{5/2}/M)^d$, whence $N_2(V_{d,m},1/2+\varepsilon)\ge(cM)^d$ with $c=(17e^{5/2})^{-1}$.
+
+For the upper bound in \eqref{eq:main-lower}, partition $\{0,\dots,m\}$ in increasing order into contiguous blocks of at most $q=1+\lfloor m\varepsilon\rfloor$ integers, filling every block except possibly the last to size $q$. The number of blocks is
+\[
+ \left\lceil\frac{m+1}{q}\right\rceil=1+\left\lfloor\frac{m}{q}\right\rfloor
+ \le 1+\min\{m,\varepsilon^{-1}\}=1+M,
+\]
+since $\lfloor m/q\rfloor\le m$ and $m/q=m/(1+\lfloor m\varepsilon\rfloor)<m/(m\varepsilon)=\varepsilon^{-1}$. To a block $\{l,\dots,u\}\subseteq\{0,\dots,m\}$ (with $u-l\le q-1\le m\varepsilon$), assign the one-block center $z\in\R^m$ defined by $z_j=1/2$ for $1\le j\le l$ and $z_j=0$ for $l<j\le u$, with $z_j=-1/2$ for $u<j\le m$. Whenever $l\le t_i\le u$ and $X=H_t+a\omega\in V_{d,m}$, we have $|X(i,j)-z_j|=a<1/2$ for $j\le l$ and for $j>u$, while $|X(i,j)-z_j|\in\{1/2-a,1/2+a\}$ and hence $|X(i,j)-z_j|\le 1/2+a<1$ on the $u-l\le m\varepsilon$ middle coordinates $l<j\le u$, so
+\begin{equation}\label{eq:block-cover-err}
+ \frac{1}{m}\sum_{j=1}^m |X(i,j)-z_j|^2
+ \le\left(1-\frac{u-l}{m}\right)\frac{1}{4}+\frac{u-l}{m}
+ =\frac{1}{4}+\frac{3(u-l)}{4m}
+ \le\frac{1}{4}+\frac{3}{4}\varepsilon
+ <\left(\frac{1}{2}+\varepsilon\right)^2.
+\end{equation}
+The $d$-fold Cartesian product of these one-block centers contains at most $(1+M)^d$ points in $\R^{dm}$ and covers $V_{d,m}$ at radius strictly less than $1/2+\varepsilon$.
+\end{proof}
+
+\begin{remark}[Role of the ambient dimension in fixed-scale lower bounds]\label{rem:ambient}
+At fixed finite $n$, covering $[-1,1]^n$ by balls of radius $1/2$ uses only finitely many centers, so $\log N_2(V,1/2+\varepsilon)$ cannot diverge as $\varepsilon\downarrow 0$ on a single finite-dimensional subset $V\subseteq[-1,1]^n$. Theorem~\ref{thm:lower} shows how rapidly this finite-dimensional saturation disappears: a single set $V_{d,m}$ exhibits the sharp $\varepsilon$-dependence $d\log(1/\varepsilon)+O(d)$ across the entire interval $[1/m,1)$, and matching the lower bound at a given $\varepsilon\in(0,1)$ requires ambient dimension only $n=dm=O(d/\varepsilon)$ via $m=\max\{2,\lceil 1/\varepsilon\rceil\}$.
+\end{remark}
+
+\subsection{Fixed function class and the binary switching chain}\label{subsec:chain}
+
+Piecewise-constant embeddings of $V_{d,m}$ into $L_2(\mu_\Omega)$ on $\Omega=\{1,\dots,d\}\times(0,1]$ give Corollary~\ref{cor:func}, after which we analyze the unperturbed one-block switching chain $W_m$ to establish Proposition~\ref{prop:const}.
+
+\begin{proof}[Proof of Corollary~\ref{cor:func}]
+Any two values of the same sign in $(-1,0)\cup(0,1)$ differ by strictly less than $1$, so any point $(i,x)\in\Omega$ belonging to a $1$-shattered finite subset of $\Omega$ for $\mathcal{F}_d$ must take positive values on its high witnesses and negative values on its low witnesses. Because every $f\in\mathcal{F}_d$ satisfies $f(i,x)>0\iff x\le t_i$, no two points $(i,x_1)$ and $(i,x_2)$ with $0<x_1<x_2\le 1$ in the same block $i$ can realize $(-,+)$, so $\fat_1(\mathcal{F}_d)\le d$. Conversely, the $d$ points $(1,1/2),\dots,(d,1/2)$ with threshold $0$ are $1$-shattered by functions $f_\sigma(i,x)=\sigma_i(1-\delta)$ ($\sigma\in\{-1,1\}^d$ and $0<\delta<1/2$, corresponding to $t_i=1$ for $\sigma_i=+1$ and $t_i=0$ for $\sigma_i=-1$), so $\fat_1(\mathcal{F}_d)=d$.
+
+For any integer $m\ge 2$, partition $(0,1]$ into the $m$ intervals $I_j=((j-1)/m,j/m]$ ($1\le j\le m$), each pair $\{i\}\times I_j$ carrying $\mu_\Omega$-mass $1/(dm)$. The step-function map $\Phi_m(v)(i,x)=v(i,j)$ for $x\in I_j$ embeds $(V_{d,m},\rho_2)$ isometrically into $(\mathcal{F}_d,L_2(\mu_\Omega))$ (since $v(i,j)\in(-1,0)\cup(0,1)$ with $v(i,j)>0\iff j\le t_i\iff x\le t_i/m$). Given any external cover of $\mathcal{F}_d$ in $L_2(\mu_\Omega)$ at radius $1/2+\varepsilon$, replacing each center $g\in L_2(\mu_\Omega)$ on $\{i\}\times I_j$ by its conditional mean $y(i,j)=m\int_{I_j}g(i,x)\,dx$ does not increase $\norm{\Phi_m(v)-g}_{L_2(\mu_\Omega)}$ for any $v\in V_{d,m}$ by Jensen's inequality. Thus $N(\mathcal{F}_d,L_2(\mu_\Omega),1/2+\varepsilon)\ge N_2(V_{d,m},1/2+\varepsilon)$ for every $m\ge 2$. At $m=\max\{2,\lceil 1/\varepsilon\rceil\}$ we have $M=\min\{m,\varepsilon^{-1}\}=\varepsilon^{-1}$, which proves the lower bound $(c/\varepsilon)^d$ in \eqref{eq:func-entropy}.
+
+For the upper bound in \eqref{eq:func-entropy}, set $K=\lceil 1/\varepsilon\rceil$ and divide $(0,1]$ into $K$ equal subintervals $J_k=((k-1)/K,k/K]$ ($1\le k\le K$) of length $1/K\le\varepsilon$. Given $f\in\mathcal{F}_d$ with thresholds $(t_1,\dots,t_d)\in[0,1]^d$, choose for each $1\le i\le d$ an index $k_i\in\{1,\dots,K\}$ whose closure $[(k_i-1)/K,k_i/K]$ contains $t_i$, and define the step center $g(i,x)$ to equal $1/2$ for $x\le(k_i-1)/K$, to equal $0$ on $J_{k_i}$, and to equal $-1/2$ for $x>k_i/K$. Then $|f(i,x)-g(i,x)|<1/2$ outside $J_{k_i}$ and $|f(i,x)-g(i,x)|<1$ on $J_{k_i}$, so
+\[
+ \int_0^1 |f(i,x)-g(i,x)|^2\,dx
+ \le\left(1-\frac{1}{K}\right)\frac{1}{4}+\frac{1}{K}
+ =\frac{1}{4}+\frac{3}{4K}
+ \le\frac{1}{4}+\frac{3}{4}\varepsilon
+ <\left(\frac{1}{2}+\varepsilon\right)^2.
+\]
+An average over $1\le i\le d$ shows that the $K^d=\lceil 1/\varepsilon\rceil^d$ combinations of $(k_1,\dots,k_d)\in\{1,\dots,K\}^d$ cover $\mathcal{F}_d$ in $L_2(\mu_\Omega)$ at radius $1/2+\varepsilon$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:const}]
+Recall $W_m=\{h_0,\dots,h_m\}\subseteq\{-1,1\}^m$, where $h_t(j)=+1$ for $1\le j\le t$ and $h_t(j)=-1$ for $t<j\le m$ (the finite one-dimensional threshold chain central to online and private learnability lower bounds \cite{Littlestone88,ALMM}). For any $0<\gamma\le 2$, coordinate $1$ is $\gamma$-shattered at threshold $0$ by $h_0$ and $h_m$, while no pair of coordinates $1\le j_1<j_2\le m$ can realize $(-,+)$ on any $h_t\in W_m$, so $\fat_\gamma(W_m)=1$.
+
+For $0\le s,t\le m$, we have $\rho_2(h_s,h_t)^2=4|s-t|/m$. Any two members $h_s,h_t$ lying in a common closed ball $B_2(y,r)$ satisfy $4|s-t|/m=\rho_2(h_s,h_t)^2\le(2r)^2=4r^2$ by the triangle inequality, so $|s-t|\le\lfloor mr^2\rfloor$. Every closed ball of radius $r$ covers at most $1+\lfloor mr^2\rfloor$ points of $W_m$, and $N_2(W_m,r)\ge\lceil(m+1)/(1+\lfloor mr^2\rfloor)\rceil$. Conversely, for any block of consecutive indices $t_1\le t\le t_2$ with $t_2-t_1\le\lfloor mr^2\rfloor$, the midpoint center $y=\frac{1}{2}(h_{t_1}+h_{t_2})$ equals $0$ on the $t_2-t_1$ coordinates $t_1<j\le t_2$ and matches $h_t(j)\in\{-1,1\}$ on all remaining coordinates, so $\rho_2(h_t,y)^2=(t_2-t_1)/m\le r^2$ for every $t_1\le t\le t_2$. A partition of $\{0,\dots,m\}$ into consecutive blocks of size $1+\lfloor mr^2\rfloor$, with a possibly shorter final block, proves \eqref{eq:chain-exact}.
+
+Specialize \eqref{eq:chain-exact} to $(m,\gamma,\varepsilon)=(k^2,1/k,1/(2k))$ for integers $k\ge 2$. Then $r=\gamma/2+\varepsilon=1/k$ gives $mr^2=1$ and $N_2(W_{k^2},1/k)=\lceil(k^2+1)/2\rceil$, while $\fat_{1/k}(W_{k^2})=1$. In the limit $k\to\infty$, the definition \eqref{eq:Cstar-def} gives
+\[
+ C_*\ge\lim_{k\to\infty}\frac{\log\lceil(k^2+1)/2\rceil}{\log(2ek)}=2,
+\]
+as claimed.
+\end{proof}
+
+\begin{thebibliography}{99}
+
+\bibitem{Aiyer}
+S.~Aiyer, Y.~Mansour, S.~Moran, H.~Shao, and T.~Waknine.
+\newblock Scale-sensitive shattering: learnability and evaluability at optimal scale.
+\newblock Preprint, \href{https://arxiv.org/abs/2605.13684}{arXiv:2605.13684}, 2026.
+
+\bibitem{ABCH}
+N.~Alon, S.~Ben-David, N.~Cesa-Bianchi, and D.~Haussler.
+\newblock Scale-sensitive dimensions, uniform convergence, and learnability.
+\newblock \emph{J. ACM}, 44(4):615--631, 1997.
+
+\bibitem{ALMM}
+N.~Alon, M.~Bun, R.~Livni, M.~Malliaris, and S.~Moran.
+\newblock Private and online learnability are equivalent.
+\newblock \emph{J. ACM}, 69(4):Art.~28, 1--34, 2022.
+
+\bibitem{AHHM}
+N.~Alon, S.~Hanneke, R.~Holzman, and S.~Moran.
+\newblock A theory of PAC learnability of partial concept classes.
+\newblock In \emph{Proc. 62nd IEEE Annual Symposium on Foundations of Computer Science (FOCS)}, pages 658--671, 2022.
+
+\bibitem{AHMW}
+N.~Alon, S.~Hanneke, S.~Moran, and T.~Waknine.
+\newblock Uniform convergence at optimal rate and scale.
+\newblock Preprint, \href{https://arxiv.org/abs/2610.24336}{arXiv:2610.24336}, 2026.
+
+\bibitem{AB99}
+M.~Anthony and P.~L. Bartlett.
+\newblock \emph{Neural Network Learning: Theoretical Foundations}.
+\newblock Cambridge University Press, Cambridge, 1999.
+
+\bibitem{Assouad}
+P.~Assouad.
+\newblock Densit\'e et dimension.
+\newblock \emph{Ann. Inst. Fourier (Grenoble)}, 33(3):233--282, 1983.
+
+\bibitem{AS09}
+G.~Audemard and L.~Simon.
+\newblock Predicting learnt clauses quality in modern SAT solvers.
+\newblock In \emph{Proc. 21st International Joint Conference on Artificial Intelligence (IJCAI)}, pages 399--404, 2009.
+
+\bibitem{BKP97}
+P.~L. Bartlett, S.~R. Kulkarni, and S.~E. Posner.
+\newblock Covering numbers for real-valued function classes.
+\newblock \emph{IEEE Trans. Inform. Theory}, 43(5):1721--1724, 1997.
+
+\bibitem{BLW}
+P.~L. Bartlett, P.~M. Long, and R.~C. Williamson.
+\newblock Fat-shattering and the learnability of real-valued functions.
+\newblock \emph{J. Comput. System Sci.}, 52(3):434--452, 1996.
+
+\bibitem{BM02}
+P.~L. Bartlett and S.~Mendelson.
+\newblock Rademacher and Gaussian complexities: risk bounds and structural results.
+\newblock \emph{J. Mach. Learn. Res.}, 3:463--482, 2002.
+
+\bibitem{BDCHL}
+S.~Ben-David, N.~Cesa-Bianchi, D.~Haussler, and P.~M. Long.
+\newblock Characterizations of learnability for classes of $\{0,\dots,n\}$-valued functions.
+\newblock \emph{J. Comput. System Sci.}, 50(1):74--86, 1995.
+
+\bibitem{Biere24}
+A.~Biere, T.~Faller, K.~Fazekas, M.~Fleury, N.~Froleyks, and F.~Pollitt.
+\newblock CaDiCaL 2.0.
+\newblock In \emph{Computer Aided Verification (CAV 2024)}, Lecture Notes in Comput. Sci., pages 133--152. Springer, Cham, 2024.
+
+\bibitem{BS67}
+M.~{\v{S}}. Birman and M.~Z. Solomjak.
+\newblock Piecewise-polynomial approximations of functions of the classes $W_p^\alpha$.
+\newblock \emph{Math. USSR-Sb.}, 2(3):295--317, 1967.
+
+\bibitem{BLM13}
+S.~Boucheron, G.~Lugosi, and P.~Massart.
+\newblock \emph{Concentration Inequalities: A Nonasymptotic Theory of Independence}.
+\newblock Oxford University Press, Oxford, 2013.
+
+\bibitem{Carl85}
+B.~Carl.
+\newblock Inequalities of Bernstein--Jackson-type and the degree of compactness of operators in Banach spaces.
+\newblock \emph{Ann. Inst. Fourier (Grenoble)}, 35(3):79--118, 1985.
+
+\bibitem{Dudley}
+R.~M. Dudley.
+\newblock Central limit theorems for empirical measures.
+\newblock \emph{Ann. Probab.}, 6(6):899--929, 1978.
+
+\bibitem{GN16}
+E.~Gin\'e and R.~Nickl.
+\newblock \emph{Mathematical Foundations of Infinite-Dimensional Statistical Models}.
+\newblock Cambridge University Press, Cambridge, 2016.
+
+\bibitem{GKP94}
+R.~L. Graham, D.~E. Knuth, and O.~Patashnik.
+\newblock \emph{Concrete Mathematics: A Foundation for Computer Science}.
+\newblock Addison-Wesley, Reading, MA, 2nd edition, 1994.
+
+\bibitem{GMPT08}
+O.~Gu\'edon, S.~Mendelson, A.~Pajor, and N.~Tomczak-Jaegermann.
+\newblock Majorizing measures and proportional subsets of bounded orthonormal systems.
+\newblock \emph{Rev. Mat. Iberoam.}, 24(3):1075--1095, 2008.
+
+\bibitem{Hanneke16}
+S.~Hanneke.
+\newblock The optimal sample complexity of PAC learning.
+\newblock \emph{J. Mach. Learn. Res.}, 17(38):1--15, 2016.
+
+\bibitem{Haussler}
+D.~Haussler.
+\newblock Sphere packing numbers for subsets of the Boolean $n$-cube with bounded Vapnik--Chervonenkis dimension.
+\newblock \emph{J. Combin. Theory Ser. A}, 69(2):217--232, 1995.
+
+\bibitem{Hoeffding63}
+W.~Hoeffding.
+\newblock Probability inequalities for sums of bounded random variables.
+\newblock \emph{J. Amer. Statist. Assoc.}, 58(301):13--30, 1963.
+
+\bibitem{IMM18}
+A.~Ignatiev, A.~Morgado, and J.~Marques-Silva.
+\newblock PySAT: a Python toolkit for prototyping with SAT oracles.
+\newblock In \emph{Theory and Applications of Satisfiability Testing -- SAT 2018}, Lecture Notes in Comput. Sci., pages 428--437. Springer, Cham, 2018.
+
+\bibitem{KS}
+M.~J. Kearns and R.~E. Schapire.
+\newblock Efficient distribution-free learning of probabilistic concepts.
+\newblock \emph{J. Comput. System Sci.}, 48(3):464--497, 1994.
+
+\bibitem{KT59}
+A.~N. Kolmogorov and V.~M. Tikhomirov.
+\newblock $\varepsilon$-entropy and $\varepsilon$-capacity of sets in functional spaces.
+\newblock \emph{Uspekhi Mat. Nauk}, 14(2):3--86, 1959 (English transl.\ in \emph{Amer. Math. Soc. Transl. (2)}, 17:277--364, 1961).
+
+\bibitem{KP02}
+V.~Koltchinskii and D.~Panchenko.
+\newblock Empirical margin distributions and bounding the generalization error of combined classifiers.
+\newblock \emph{Ann. Statist.}, 30(1):1--50, 2002.
+
+\bibitem{LT91}
+M.~Ledoux and M.~Talagrand.
+\newblock \emph{Probability in Banach Spaces: Isoperimetry and Processes}.
+\newblock Ergebnisse der Mathematik und ihrer Grenzgebiete (3), Vol.~23. Springer-Verlag, Berlin, 1991.
+
+\bibitem{Littlestone88}
+N.~Littlestone.
+\newblock Learning quickly when irrelevant attributes abound: a new linear-threshold algorithm.
+\newblock \emph{Mach. Learn.}, 2(4):285--318, 1988.
+
+\bibitem{MS84}
+N.~Megiddo and K.~J. Supowit.
+\newblock On the complexity of some common geometric location problems.
+\newblock \emph{SIAM J. Comput.}, 13(1):182--196, 1984.
+
+\bibitem{Mendelson02}
+S.~Mendelson.
+\newblock Rademacher averages and phase transitions in Glivenko--Cantelli classes.
+\newblock \emph{IEEE Trans. Inform. Theory}, 48(1):251--263, 2002.
+
+\bibitem{MS04}
+S.~Mendelson and G.~Schechtman.
+\newblock The shattering dimension of sets of linear functionals.
+\newblock \emph{Ann. Probab.}, 32(3A):1746--1770, 2004.
+
+\bibitem{MV}
+S.~Mendelson and R.~Vershynin.
+\newblock Entropy and the combinatorial dimension.
+\newblock \emph{Invent. Math.}, 152(1):37--55, 2003.
+
+\bibitem{Natarajan89}
+B.~K. Natarajan.
+\newblock On learning sets and functions.
+\newblock \emph{Mach. Learn.}, 4(1):67--97, 1989.
+
+\bibitem{Pisier89}
+G.~Pisier.
+\newblock \emph{The Volume of Convex Bodies and Banach Space Geometry}.
+\newblock Cambridge Tracts in Mathematics, Vol.~94. Cambridge University Press, Cambridge, 1989.
+
+\bibitem{Pollard84}
+D.~Pollard.
+\newblock \emph{Convergence of Stochastic Processes}.
+\newblock Springer-Verlag, New York, 1984.
+
+\bibitem{Pollard90}
+D.~Pollard.
+\newblock \emph{Empirical Processes: Theory and Applications}.
+\newblock NSF-CBMS Regional Conference Series in Probability and Statistics, Vol.~2. Institute of Mathematical Statistics, Hayward, CA, 1990.
+
+\bibitem{RST15}
+A.~Rakhlin, K.~Sridharan, and A.~Tewari.
+\newblock Sequential complexities and uniform martingale laws of large numbers.
+\newblock \emph{Probab. Theory Related Fields}, 161(1-2):111--153, 2015.
+
+\bibitem{RV}
+M.~Rudelson and R.~Vershynin.
+\newblock Combinatorics of random processes and sections of convex bodies.
+\newblock \emph{Ann. of Math. (2)}, 164(2):603--648, 2006.
+
+\bibitem{Sauer}
+N.~Sauer.
+\newblock On the density of families of sets.
+\newblock \emph{J. Combin. Theory Ser. A}, 13(1):145--147, 1972.
+
+\bibitem{Shelah}
+S.~Shelah.
+\newblock A combinatorial problem; stability and order for models and theories in infinitary languages.
+\newblock \emph{Pacific J. Math.}, 41(1):247--261, 1972.
+
+\bibitem{Tal94}
+M.~Talagrand.
+\newblock Sharper bounds for Gaussian and empirical processes.
+\newblock \emph{Ann. Probab.}, 22(1):28--76, 1994.
+
+\bibitem{Tal03}
+M.~Talagrand.
+\newblock Vapnik--Chervonenkis type conditions and uniform Donsker classes of functions.
+\newblock \emph{Ann. Probab.}, 31(3):1565--1582, 2003.
+
+\bibitem{Tal21}
+M.~Talagrand.
+\newblock \emph{Upper and Lower Bounds for Stochastic Processes: Decomposition Theorems}.
+\newblock Ergebnisse der Mathematik und ihrer Grenzgebiete (3), Vol.~60. Springer, Cham, 2nd edition, 2021.
+
+\bibitem{vdVW}
+A.~W. van~der Vaart and J.~A. Wellner.
+\newblock \emph{Weak Convergence and Empirical Processes: With Applications to Statistics}.
+\newblock Springer-Verlag, New York, 1996.
+
+\bibitem{VC}
+V.~N. Vapnik and A.~Ya. Chervonenkis.
+\newblock On the uniform convergence of relative frequencies of events to their probabilities.
+\newblock \emph{Theory Probab. Appl.}, 16(2):264--280, 1971.
+
+\bibitem{Ver18}
+R.~Vershynin.
+\newblock \emph{High-Dimensional Probability: An Introduction with Applications in Data Science}.
+\newblock Cambridge University Press, Cambridge, 2018.
+
+\bibitem{vN28}
+J.~von Neumann.
+\newblock Zur Theorie der Gesellschaftsspiele.
+\newblock \emph{Math. Ann.}, 100(1):295--320, 1928.
+
+\bibitem{Zhang02}
+T.~Zhang.
+\newblock Covering number bounds of certain regularized linear function classes.
+\newblock \emph{J. Mach. Learn. Res.}, 2:527--550, 2002.
+
+\end{thebibliography}
+
+\end{document}

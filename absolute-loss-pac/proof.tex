@@ -1,0 +1,989 @@
+% Compile with pdfLaTeX. The bibliography is included below.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.04in,top=0.98in,bottom=1.04in,footskip=0.49in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype,booktabs,enumitem}
+\usepackage{xcolor}
+\definecolor{link}{RGB}{25,63,106}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+  bookmarksnumbered=true,pdfencoding=auto]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Log-Free Agnostic Learning under Absolute Loss at the Optimal Fat-Shattering Scale},
+  pdfsubject={Statistical learning theory},
+  pdfkeywords={fat-shattering dimension, absolute loss, agnostic learning,
+  Rademacher complexity, leave-one-out prediction}}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=4pt}
+\setlength{\emergencystretch}{1.1em}
+\setlength{\parindent}{1.35em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem*{definition}{Definition}
+\newcommand{\X}{\mathcal X}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Ls}{L^\star}
+\newcommand{\hdet}{\widehat h}
+\newcommand{\hrnd}{\widehat h_{\mathrm{rnd}}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\set}[1]{\{1,\ldots,#1\}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert_2}
+\newcommand{\PP}{\mathcal P}
+\DeclareMathOperator{\fat}{fat}
+\DeclareMathOperator{\vc}{VC}
+\DeclareMathOperator{\Ent}{H}
+\DeclareMathOperator{\TV}{TV}
+
+\title{\bfseries Log-Free Agnostic Learning under Absolute Loss\\
+  at the Optimal Fat-Shattering Scale}
+\author{}
+\date{Proof-only snapshot}
+
+\begin{document}
+\maketitle
+
+\section{Model and results}\label{sec:main}
+
+Let $\X$ be a measurable space, let $R>0$, and let
+$\varnothing\ne\F\subseteq[-R,R]^\X$ consist of measurable functions.
+For a distribution $P$ on $\X\times[-R,R]$, put
+\[
+ \ell(h,(x,y))=\abs{h(x)-y},\qquad
+ L(h)=\E_{Z\sim P}\ell(h,Z),\qquad
+ \Ls=\inf_{f\in\F} L(f).
+\]
+When $h$ depends on the training data or random seeds, $L(h)$ integrates
+only over a fresh test example. All logarithms are natural.
+We write $[m]=\set{m}$ and $u_+=\max\{u,0\}$.
+
+\begin{definition}[Fat-shattering at gap $\gamma$]
+A set of distinct points $x_1,\ldots,x_k$ is $\gamma$-fat-shattered
+by $\F$ if there are thresholds $r_1,\ldots,r_k\in\R$ such that for
+each $\sigma\in\{-1,1\}^k$ some $f\in\F$ satisfies
+\[
+       \sigma_i(f(x_i)-r_i)\ge\gamma/2
+             \quad\text{for every }i\in[k].
+\]
+The supremum of all such $k$ is $\fat_\gamma(\F)$, with the empty
+set allowed. Throughout, $a=\gamma/2$ and $d=\fat_\gamma(\F)$.
+\end{definition}
+
+For a finite sequence $T=((x_i,y_i))_{i=1}^k$ define
+\begin{equation}\label{eq:opt}
+ M(T)=\inf_{f\in\F}\sum_{i=1}^k\abs{f(x_i)-y_i},
+ \qquad M(\varnothing)=0.
+\end{equation}
+Each occurrence is counted separately. We assume that $M$ is jointly
+measurable in all inputs and labels for every $k$. A countable
+pointwise dense subclass suffices, since the infimum in~\eqref{eq:opt}
+can then be restricted to that subclass. No minimizer or measurable
+selection of functions is required. Appendix~\ref{app:meas} explains
+the distinction between this condition and measurability of the
+individual members of $\F$.
+
+\begin{theorem}[Agnostic learning under absolute loss]\label{thm:pac}
+For each $\F$ and $R$ as above there is a deterministic learner with
+jointly measurable predictions in $[-R,R]$. Given $n\ge1$ i.i.d.\
+observations from $P$, put $N=n+1$. For every $\gamma>0$ with $d<\infty$
+and every $\delta\in(0,1)$, its output $\hdet$ satisfies, with
+probability at least $1-\delta$,
+\begin{equation}\label{eq:pac}
+ L(\hdet)\le \Ls+a+
+   2C(R-a)_+\sqrt{\frac{d}{N}}
+   +4R\sqrt{\frac{2\log(1/\delta)}{N}} .
+\end{equation}
+Here $C$ is a universal constant. The same bound holds for a randomized
+learner $\hrnd$ using $2N$ evaluations of $M$ per query, with probability
+over both the data and the training seeds. Neither learner uses
+$d,\gamma,\varepsilon$, or $\delta$, and both may predict outside $\F$.
+\end{theorem}
+
+\begin{corollary}[Sample size]\label{cor:upper}
+For either learner, the guarantee $L\le\Ls+\gamma/2+\varepsilon$ holds
+with probability at least $1-\delta$ whenever
+\begin{equation}\label{eq:upper}
+ n\ge K_0\,\frac{R^2}{\varepsilon^2}
+                  \bigl(d+\log(1/\delta)\bigr),
+ \qquad K_0=\max\{8C^2,64\}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Square the sum of the last two terms in~\eqref{eq:pac} and use
+$(s+t)^2\le 2s^2+2t^2$ and $(R-a)_+\le R$.
+\end{proof}
+
+The bound is uniform over distributions for each fixed class.
+The next result gives the converse in the worst case over classes,
+including when $\gamma$ is held fixed as $\varepsilon$ tends to zero.
+
+\begin{theorem}[A finite-class lower bound]\label{thm:lower}
+Fix $d\ge1$, $0<\gamma\le R$, $0<\varepsilon\le R/24$, and
+$0<\delta\le 1/16$. Suppose that for every finite class on a finite
+domain with $\fat_\gamma(\F)=d$ there is a learner using $n$ examples
+that guarantees $L\le\Ls+\gamma/2+\varepsilon$ with probability at
+least $1-\delta$ for every distribution
+with deterministic labels in $\{-R,R\}$. Then, for a universal $c>0$,
+\begin{equation}\label{eq:lower}
+ n\ge c\,\frac{R^2}{\varepsilon^2}
+                 \bigl(d+\log(1/\delta)\bigr).
+\end{equation}
+The learner may be randomized and improper.
+\end{theorem}
+
+Sections~\ref{sec:loo}--\ref{sec:transfer} prove Theorem~\ref{thm:pac}.
+Section~\ref{sec:lower} proves Theorem~\ref{thm:lower}. Uniform sharpness
+of the rate as $\gamma$ approaches $2R$ is outside the lower bound's
+scope.
+
+\section{Exact leave-one-out regret}\label{sec:loo}
+
+Fix $m\ge1$ and an arbitrary input sequence $x_{1:m}$. The predictor
+for index $i$ sees the inputs and all labels except $y_i$. For a family
+$A=(A_i)_{i\in[m]}$ of such rules, write $A_i(y_{-i})$ for its prediction,
+suppressing the fixed inputs. Define the cumulative regret
+\[
+ \mathcal R(A,y)=\sum_{i=1}^m\E\abs{A_i(y_{-i})-y_i}
+                   - M\bigl((x_i,y_i)_{i=1}^m\bigr),
+\]
+where the expectation is over any internal randomization.
+Clipping predictions to $[-R,R]$ can only improve this criterion.
+
+\begin{theorem}[Fixed-design minimax identity]\label{thm:loo}
+For every input sequence, including ones with repetitions,
+\begin{equation}\label{eq:minimax}
+ \inf_A\ \sup_{y\in[-R,R]^m}\mathcal R(A,y)
+     =B(x_{1:m})
+     =\E_\sigma\sup_{f\in\F}\sum_{i=1}^m\sigma_i f(x_i).
+\end{equation}
+The randomized rule below and its deterministic mean attain the
+infimum for every design. Both have regret exactly $B(x_{1:m})$ on
+\emph{each} labeling in $\{-R,R\}^m$.
+\end{theorem}
+
+\subsection{A prediction from two empirical optima}
+
+For a labeled training sequence $T$ and query $x$, write
+$M_u=M(T\mathbin\Vert(x,u))$, where $\Vert$ denotes concatenation.
+Consider the prediction
+\begin{equation}\label{eq:p}
+                  p(T,x)=\frac{M_{-R}-M_R}{2}.
+\end{equation}
+The two objectives differ pointwise by at most $2R$, so
+$p(T,x)\in[-R,R]$. The use of the \emph{same} history $T$ at the two
+endpoints is essential to the next inequality.
+
+\begin{lemma}[Endpoint comparison]\label{lem:endpoint}
+For every $y\in[-R,R]$,
+\begin{equation}\label{eq:endpoint}
+      \abs{p(T,x)-y}\le R+M_y-\tfrac12(M_R+M_{-R}).
+\end{equation}
+Equality holds at both endpoints.
+\end{lemma}
+\begin{proof}
+For each $f$, we have $\abs{f(x)-y}\ge y-f(x)=\abs{f(x)-R}+y-R$
+and $\abs{f(x)-y}\ge f(x)-y=\abs{f(x)+R}-y-R$.
+Adding its training loss to each inequality and taking infima gives
+\[
+ M_y\ge\max\{M_R+y-R,M_{-R}-y-R\}
+     =\tfrac12(M_R+M_{-R})-R+\abs{p(T,x)-y}.
+\]
+At $y=R$ or $y=-R$ one of the two inequalities is an identity.
+\end{proof}
+
+\paragraph{The rule on $t-1$ observations.}
+Let $S$ be an indexed training sequence of length $t-1$. A seed $U$
+consists of a uniform ordering of its indices together with a query
+symbol $\ast$, and independent uniform signs at the training indices.
+The ordering and signs are independent. Construct $T$ and return
+$h_t(S,x;U)$ as follows.
+\begin{enumerate}
+ \item Keep every input. For indices preceding $\ast$ keep the observed
+ labels. For each index $i$ following $\ast$ replace the label by
+ $R\sigma_i$.
+ \item With $T$ equal to this modified training sequence, return $p(T,x)$
+ from~\eqref{eq:p}.
+\end{enumerate}
+Write $\bar h_t(S,x)=\E_U h_t(S,x;U)$. This finite average is symmetric
+in the training observations. The rule includes $t=1$, when $T$ is empty.
+To see its relation to binary corruption, generate the ordering by
+independent uniform priorities in $[0,1]$. Conditional on the priority
+$u$ of $\ast$, each original endpoint label flips independently with
+probability $(1-u)/2$, which is uniform on $[0,1/2]$ before conditioning.
+This recovers the mixing law in~\cite[Section~3.1]{zou}.
+
+\subsection{Restoring the labels one at a time}
+
+\begin{proof}[Proof of Theorem~\ref{thm:loo}]
+Write $S=((x_i,y_i))_{i=1}^m$ and let $S^{-i}$ delete position $i$.
+We first prove
+\begin{equation}\label{eq:loo}
+ \sum_{i=1}^m \E_U\abs{h_m(S^{-i},x_i;U)-y_i}
+       \le M(S)+B(x_{1:m}).
+\end{equation}
+Couple all $m$ predictions by a single uniform permutation $\pi$ of
+$[m]$ and independent uniform signs $\sigma_1,\ldots,\sigma_m$.
+For $0\le k\le m$ let $S_k$ have the original inputs, the true labels
+at $\pi_1,\ldots,\pi_k$, and labels $R\sigma_i$ elsewhere.
+
+At step $k$, put $i=\pi_k$. Deleting $i$ from $S_k$ or $S_{k-1}$
+gives the same sequence $T_k$. The prediction $p(T_k,x_i)$ uses
+neither $y_i$ nor $\sigma_i$. Conditional on $\pi$ and the other
+signs, the two values in Lemma~\ref{lem:endpoint} satisfy
+\[
+      M_{y_i}=M(S_k),\qquad
+      \tfrac12(M_R+M_{-R})=\E_{\sigma_i}M(S_{k-1}).
+\]
+Consequently
+\[
+ \E\abs{p(T_k,x_{\pi_k})-y_{\pi_k}}
+       \le R+\E M(S_k)-\E M(S_{k-1}).
+\]
+Each index is queried exactly once. Its marginal prediction has the
+law specified above, with that index playing the role of $\ast$.
+Summing over $k$ gives $mR+M(S)-\E M(S_0)$ as an upper bound on the
+left side of~\eqref{eq:loo}. Since $\abs{u-Rs}=R-su$ for
+$\abs{u}\le R$ and $s\in\{-1,1\}$,
+\begin{equation}\label{eq:initial}
+ \E M(S_0)=\E_\sigma\inf_{f\in\F}
+     \sum_{i=1}^m(R-\sigma_i f(x_i))=mR-B(x_{1:m}).
+\end{equation}
+This proves~\eqref{eq:loo}. Convexity gives the same inequality for
+$\bar h_m$. If all labels are endpoints, every comparison is an equality,
+including the convexity step because the loss is then affine in the
+prediction on $[-R,R]$.
+
+For the converse, give the $m$ positions independent labels
+$Y_i=R\sigma_i$. For any rule, conditional on all other labels and
+its independent randomness, the expected loss at $i$ is at least $R$.
+Equation~\eqref{eq:initial} therefore gives
+$\E_\sigma\mathcal R(A,R\sigma)\ge B(x_{1:m})$.
+The worst labeling has regret at least this large.
+\end{proof}
+
+\section{A bound at one fat-shattering scale}\label{sec:width}
+
+We next bound the exact value in~\eqref{eq:minimax}. The dependence on
+$R-a$ comes from the length of the interval on which a threshold can
+have a full margin on both sides.
+
+\begin{proposition}[Threshold integration]\label{prop:width}
+For every $m\ge1$ and every $x_{1:m}$,
+\begin{equation}\label{eq:width}
+         B(x_{1:m})\le ma+C(R-a)_+\sqrt{md}.
+\end{equation}
+\end{proposition}
+
+For comparison, applying~\cite[Theorem~4.14]{alon} to
+$\F/(2R)$ at gap $\gamma/(2R)$ gives $ma+O(R\sqrt{md})$
+when $0<\gamma<2R$. We include a direct argument for~\eqref{eq:width}
+via a partial binary class. A set of coordinates is shattered by
+$\HH\subseteq\{-1,1,\star\}^m$ if every sign vector on that set occurs
+as a restriction with all those coordinates defined. Denote its largest
+shattered cardinality by $\vc(\HH)$. Use the score
+\[
+ b(s,u)=
+ \begin{cases}
+ su,&u\in\{-1,1\},\\
+ -1,&u=\star,
+ \end{cases}
+ \qquad s\in\{-1,1\}.
+\]
+
+\begin{lemma}[Zou~{\cite[Theorem~2.1]{zou}}]\label{lem:partial}
+For every nonempty partial class $\HH$ of dimension $v=\vc(\HH)$,
+\begin{equation}\label{eq:partial}
+ \E_\sigma\max_{h\in\HH}\sum_{i=1}^m b(\sigma_i,h_i)
+          \le C\sqrt{mv}
+\end{equation}
+with a universal $C$.
+\end{lemma}
+
+Appendix~\ref{app:partial} gives a self-contained proof, including the
+case $v=0$. Scoring each undefined coordinate as $-1$ preserves
+the coefficient of $a$ in the integral below.
+
+\begin{proof}[Proof of Proposition~\ref{prop:width}]
+If $a\ge R$, use $B\le mR$. Assume $a<R$ and first take $\F$ finite.
+For $t\in[-R+a,R-a]$ define
+\[
+ q_t(u)=
+ \begin{cases}
+  +1,&u\ge t+a,\\
+  -1,&u\le t-a,\\
+  \star,&\abs{u-t}<a.
+ \end{cases}
+ \qquad
+ \HH_t=\bigl\{(q_t(f(x_i)))_{i=1}^m:f\in\F\bigr\}.
+\]
+Every set shattered by $\HH_t$ has distinct inputs and is
+$\gamma$-fat-shattered by $\F$ using the common threshold $t$.
+Thus $\vc(\HH_t)\le d$.
+
+For fixed $u\in[-R,R]$ and $s\in\{-1,1\}$, the score $b(s,q_t(u))$
+equals $+1$ on a set of thresholds of length $(R+su-2a)_+$ and
+equals $-1$ elsewhere. It follows that
+\begin{equation}\label{eq:integral}
+ a+\frac12\int_{-R+a}^{R-a} b(s,q_t(u))\dd t
+       =\max\{su,2a-R\}\ge su .
+\end{equation}
+Sum~\eqref{eq:integral} over the coordinates and bound the maximum
+of the integral by the integral of the pointwise maximum. All relevant
+integrands are step functions. Taking expectations and using
+Lemma~\ref{lem:partial} yields
+\[
+ B(x_{1:m})\le ma+\frac12\int_{-R+a}^{R-a}
+     \E_\sigma\max_{h\in\HH_t}\sum_{i=1}^m b(\sigma_i,h_i)\dd t
+ \le ma+C(R-a)\sqrt{md}.
+\]
+For an arbitrary $\F$, fix $\zeta>0$ and choose one function within
+$\zeta$ of the supremum for each of the $2^m$ sign vectors. The
+resulting finite subclass has dimension at most $d$ and width at least
+$B(x_{1:m})-\zeta$. Let $\zeta\downarrow0$. This last step involves
+only a fixed design and requires no measurable choice over designs.
+\end{proof}
+
+\section{From leave-one-out regret to population risk}\label{sec:transfer}
+
+Given $n$ observations $Z_{1:n}$, let $N=n+1$. For each $t\in[N]$
+draw a seed $U_t$ independently as in Section~\ref{sec:loo}, using
+the prefix $Z_{1:t-1}$. Fix these seeds at training time and reuse
+them at every query. The two output functions are
+\begin{equation}\label{eq:learners}
+ \hrnd(x)=\frac1N\sum_{t=1}^N h_t(Z_{1:t-1},x;U_t),\qquad
+ \hdet(x)=\frac1N\sum_{t=1}^N\bar h_t(Z_{1:t-1},x).
+\end{equation}
+In particular, the last prefix uses all $n$ observations. Each
+summand is a measurable function of the data and query by~\eqref{eq:opt}
+and~\eqref{eq:p}. All averages are finite.
+
+The following bound isolates the conversion from the combinatorial
+estimate. Put
+\[
+ b_t=a+C(R-a)_+\sqrt{d/t}.
+\]
+By~\eqref{eq:loo} and~\eqref{eq:width}, for every $t$-tuple
+$S=(z_i)_{i=1}^t$ and each $f\in\F$,
+\begin{equation}\label{eq:comparator}
+ \frac1t\sum_{i=1}^t\left(
+ \E_U\ell(h_t(S^{-i},\cdot;U),z_i)-\ell(f,z_i)\right)\le b_t .
+\end{equation}
+Indeed, $M(S)\le\sum_i\ell(f,z_i)$. We use the average of the
+\emph{losses} in~\eqref{eq:comparator}, which is what the randomized
+learner needs.
+
+\begin{proposition}[Exponential bound for prefix averages]\label{prop:convert}
+For either $H=\hrnd$ or $H=\hdet$, every $f\in\F$, and every
+$\lambda>0$,
+\begin{equation}\label{eq:mgf}
+ \E\exp\left\{\lambda\left[N(L(H)-L(f))-\sum_{t=1}^N b_t\right]\right\}
+       \le \exp(8NR^2\lambda^2).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We first handle $\hrnd$. The extra observation in the next construction
+is used only in the proof.
+
+\paragraph{Indexing the random seeds.}
+Let $W_1,\ldots,W_N$ be i.i.d.\ with law $P$, let $\Pi$ be an independent
+uniform permutation of $[N]$, and put $Z_t=W_{\Pi_t}$. Write
+$I_t=\{\Pi_1,\ldots,\Pi_t\}$, with $I_0=\varnothing$.
+Independently for each $t$, draw a uniform ordering of $[N]\cup\{\ast\}$
+and independent signs on $[N]$. Denote these marks by $V_t$ and take
+all marks independent of the data and $\Pi$. Restrict the ordering
+to $I_{t-1}\cup\{\ast\}$ and the signs to $I_{t-1}$ to produce the
+seed for the prefix of length $t-1$. Write $H_t$ for the resulting
+random function.
+
+Conditional on $\Pi$, these restrictions have exactly the joint law of
+the independent seeds in~\eqref{eq:learners}, after renaming the training
+indices. Thus the average of the $H_t$ has the required law. The
+advantage of this indexing is that $I_{t-1}$, the observations on
+$I_{t-1}$, and $V_t$ determine $H_t$ regardless of arrival order.
+
+\paragraph{Forward exposure.}
+Set
+\[
+ D_t=\ell(H_t,Z_t)-\ell(f,Z_t),\qquad
+ \mathcal A_t=\sigma(\Pi,V_1,\ldots,V_N,Z_1,\ldots,Z_t).
+\]
+Then $D_t$ is $\mathcal A_t$-measurable and lies in $[-2R,2R]$. Given $\mathcal A_{t-1}$, $H_t$ is fixed and $Z_t$ still
+has law $P$. Hence
+\begin{equation}\label{eq:forward}
+      \mu_t=\E[D_t\mid\mathcal A_{t-1}]=L(H_t)-L(f).
+\end{equation}
+
+\paragraph{Reverse exposure.}
+For $0\le t\le N$ let
+\[
+ \mathcal G_t=\sigma(W_1,\ldots,W_N,\Pi_{t+1},\ldots,\Pi_N,
+                                  V_{t+1},\ldots,V_N).
+\]
+As $t$ decreases, we reveal the last remaining permutation index and
+the marks for that step. Given $\mathcal G_t$, the remaining set $I_t$
+is known, $\Pi_t$ is uniform on it, and $V_t$ is fresh and independent
+of $\Pi_t$. Given $\mathcal G_{t-1}$, we also know $\Pi_t,V_t$ and
+$I_{t-1}=I_t\setminus\{\Pi_t\}$. This determines $D_t$ without
+revealing the earlier order. Applying~\eqref{eq:comparator} on the
+$t$ observations indexed by $I_t$, ordered for instance by their
+integer indices, gives
+\begin{equation}\label{eq:reverse}
+               \nu_t=\E[D_t\mid\mathcal G_t]\le b_t .
+\end{equation}
+This is where the fresh marks enter the leave-one-out average. In the
+forward exposure the same marks were already fixed.
+
+\paragraph{Combining the two exposures.}
+By convexity,~\eqref{eq:forward}, and~\eqref{eq:reverse}, the quantity
+in square brackets in~\eqref{eq:mgf} is bounded above by
+\[
+ \sum_{t=1}^N(\mu_t-b_t)
+ \le \underbrace{\sum_{t=1}^N(\mu_t-D_t)}_{A}
+     +\underbrace{\sum_{t=1}^N(D_t-\nu_t)}_{B'} .
+\]
+The summands are conditionally centered in their respective orders
+and have conditional range length at most $4R$. A centered variable
+in an interval of length $l$ has log moment generating function at
+most $\lambda^2l^2/8$. Indeed, its second derivative is the variance
+under exponential tilting, at most $l^2/4$, and the value and first
+derivative at zero vanish. Iterating this conditional bound in the two orders yields
+\[
+       \E e^{\lambda A},\ \E e^{\lambda B'}
+                    \le e^{2NR^2\lambda^2}.
+\]
+Cauchy--Schwarz now gives
+\[
+ \E e^{\lambda(A+B')}
+       \le \bigl(\E e^{2\lambda A}\,\E e^{2\lambda B'}\bigr)^{1/2}
+       \le e^{8NR^2\lambda^2}.
+\]
+This step allows dependence between $A$ and $B'$.
+
+Finally, conditional on the ordered training sample, $\hdet$ is the
+pointwise mean of $\hrnd$. Convexity of the loss gives
+$L(\hdet)\le\E[L(\hrnd)\mid Z_{1:n}]$. Conditional Jensen applied to
+the exponential transfers~\eqref{eq:mgf} to $\hdet$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pac}]
+Since the left side of~\eqref{eq:mgf} depends on $f$ only through the
+constant $L(f)$, take a sequence in $\F$ with risks tending to $\Ls$.
+The inequality persists with $L(f)$ replaced by $\Ls$. Applying Markov's inequality to the exponential and optimizing over
+$\lambda>0$ gives, for $s>0$,
+\[
+ \Prob\left\{ L(H)>\Ls+\frac1N\sum_{t=1}^N b_t+s \right\}
+                   \le \exp\left(-\frac{Ns^2}{32R^2}\right).
+\]
+Use $\sum_{t=1}^N t^{-1/2}\le 2\sqrt N$ and
+$s=4R\sqrt{2\log(1/\delta)/N}$. The evaluation count for $\hrnd$
+follows from the two calls in~\eqref{eq:p} for each of the $N$ prefixes.
+\end{proof}
+
+\paragraph{Consequences at the boundary.}
+If $d=0$, the range $\{f(x):f\in\F\}$ has diameter at most $\gamma$
+at each $x$. Its midrange, which equals $p(\varnothing,x)$, is
+measurable and within $a$ of each $f(x)$. It achieves risk at most
+$\Ls+a$ without data. For $a\ge R$, the zero predictor has the same
+guarantee. If $\fat_{\gamma'}(\F)$ is finite for every $\gamma'>\gamma$,
+applying Theorem~\ref{thm:pac} at gap $\gamma+\varepsilon$ with residual
+accuracy $\varepsilon/2$ gives the target $\Ls+\gamma/2+\varepsilon$.
+The learner itself does not change with this choice.
+
+\paragraph{Integrable labels.}
+The results extend to real $Y$ with $\E\abs{Y}<\infty$ by clipping
+training labels to $Y'=\max\{-R,\min\{R,Y\}\}$. For every
+$u\in[-R,R]$,
+$\abs{u-Y}=\abs{u-Y'}+\abs{Y-Y'}$.
+The second term adds the same constant to the learner's risk and
+the optimal in-class risk.
+
+\section{Lower bounds at a fixed gap}\label{sec:lower}
+
+A lower bound for ordinary binary classification at accuracy
+$a+\varepsilon$ need not grow as $\varepsilon\downarrow0$ with $a$
+fixed. We therefore use two kinds of variation within a single class.
+A separate sign at each input contributes almost $a$ to the advantage
+of the best comparator. The remaining advantage depends on a weak
+bias shared across inputs in each of $d$ groups. Only these shared
+signs contribute to the dimension at gap $\gamma$.
+
+\subsection{A testing inequality}
+
+For distributions $P_1,P_2$ on a finite set write
+$\rho(P_1,P_2)=\sum_z\sqrt{P_1(z)P_2(z)}$. Factoring the difference
+of the two masses as a difference of squares and applying
+Cauchy--Schwarz gives
+\begin{equation}\label{eq:tv}
+ \TV(P_1,P_2)=\tfrac12\sum_z\abs{P_1(z)-P_2(z)}
+                    \le\sqrt{1-\rho(P_1,P_2)^2}.
+\end{equation}
+The affinity $\rho$ multiplies under independent products. For the
+two laws of a sign with means $\beta$ and $-\beta$, it equals
+$\sqrt{1-\beta^2}$. Thus the total variation between $k$ independent
+signs of the two types is at most
+$\sqrt{1-(1-\beta^2)^k}\le\beta\sqrt k$ for $\beta\in[0,1]$.
+
+\subsection{The hard family}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lower}]
+We may clip all learner outputs to $[-R,R]$. Set
+\[
+ w=(a-\varepsilon)_+,\qquad b=R-w,\qquad
+ \beta=\frac{12\varepsilon}{R}.
+\]
+Then $w<a$, $a-w\le\varepsilon$, $b\ge R/2$, and $0<\beta\le1/2$.
+For an integer $K$ to be chosen, let $\X=[d]\times[K]$ with
+$D=dK$ points and take the finite class
+\begin{equation}\label{eq:family}
+ \F_K=\left\{(j,k)\mapsto b\theta_j+w s_{jk}:
+       \theta\in\{-1,1\}^d,\ s\in\{-1,1\}^{d\times K}\right\}.
+\end{equation}
+One point per group is shattered at threshold zero by choosing
+$s_{jk}=\theta_j$. Conversely, for fixed $\theta_j$ all possible
+values at each point in group $j$ lie in an interval of length
+$2w<\gamma$. At any prescribed threshold they can realize at most
+one of the two required margin signs. Hence a pair in the same
+group realizes at most two of the four required patterns, even with
+different thresholds. This proves $\fat_\gamma(\F_K)=d$.
+
+\paragraph{From excess risk to correlation.}
+Fix $\theta$. Draw independent signs $S_{jk}$ with means
+$\beta\theta_j$. For each realization of this entire array, use the
+distribution with uniform input and deterministic label $Y=R S_{jk}$
+at $(j,k)$. The signs are drawn once per point and repeated visits
+give the same label. Let $h$ be the learned predictor and write
+\[
+ v_j=\frac1{KR}\sum_{k=1}^K h(j,k),\qquad
+ T_\theta=\frac1d\sum_{j=1}^d\theta_j v_j\in[-1,1].
+\]
+The comparator $f_{\theta,S}$ from~\eqref{eq:family} gives
+\begin{equation}\label{eq:regret-lb}
+ L(h)-\Ls\ \ge\ L(h)-L(f_{\theta,S})
+   = w+\frac1D\sum_{j,k}(b\theta_j-h(j,k))S_{jk}.
+\end{equation}
+
+Condition on the sampled indices, the observed signs and the learner's
+randomness. The predictor is now fixed. On the unobserved points the
+signs remain independent with their original means. Replacing all
+signs in the sum divided by $D$ in~\eqref{eq:regret-lb} by their means
+gives $\beta(b-RT_\theta)$. The contribution to the replacement error
+from the observed points has absolute value at most $4Rn/D$. The
+centered contribution from the unobserved points has conditional
+variance at most $4R^2/D$. Choose $K$ so large that
+\[
+       \frac{4Rn}{D}\le\frac{\varepsilon}{2},
+       \qquad \frac{16R^2}{D\varepsilon^2}\le\delta .
+\]
+Chebyshev's inequality then yields, with probability at least $1-\delta$,
+\[
+       L(h)-\Ls\ge w+\beta(b-RT_\theta)-\varepsilon .
+\]
+The PAC guarantee holds for every fixed array, hence also after
+averaging over the array. With probability at least $1-2\delta$ both
+bounds hold, forcing
+$\beta(b-RT_\theta)\le a-w+2\varepsilon\le3\varepsilon$.
+Thus for every fixed $\theta$,
+\begin{equation}\label{eq:corr}
+             \Prob_\theta\{T_\theta\ge1/4\}\ge1-2\delta .
+\end{equation}
+
+\paragraph{Dependence on the dimension.}
+Give $\theta$ independent uniform coordinates. From~\eqref{eq:corr},
+$\E T_\theta\ge 1/4-5\delta/2\ge3/32$. Now condition on the sequence
+of sampled input indices. Let $k_j$ be the number of distinct sampled
+points in group $j$. Under the two alternatives $\theta_j=\pm1$,
+the observations outside this group have the same law and are
+independent of its signs. Within the group the sample reveals only
+$k_j$ independent signs. Since $\abs{v_j}\le1$, half the difference
+between its two conditional expectations is at most the total
+variation distance between these experiments. By~\eqref{eq:tv},
+\[
+ \E[\theta_j v_j\mid\text{sampled indices}]\le\beta\sqrt{k_j}.
+\]
+Summing, using $\sum_j k_j\le n$, and averaging over the indices gives
+\begin{equation}\label{eq:dim-lb}
+                3/32\le \E T_\theta\le\beta\sqrt{n/d}.
+\end{equation}
+
+\paragraph{Dependence on confidence.}
+Take the two alternatives in which $\theta$ is identically $+1$ or
+identically $-1$. The sign of $\sum_j v_j$ is a test with both errors
+at most $2\delta$ by~\eqref{eq:corr}. Thus the sample laws must have
+total variation at least $1-4\delta$. Conditional on the input indices
+at most $n$ independent signs are revealed. The index distribution
+is common to both alternatives, so averaging the conditional bound
+in~\eqref{eq:tv} gives
+\[
+       1-4\delta\le \sqrt{1-(1-\beta^2)^n}.
+\]
+It follows that $(1-\beta^2)^n\le8\delta$. Using $\beta\le1/2$ and
+$\delta\le1/16$ yields
+\[
+ n\ge\frac{\log(1/(8\delta))}{-\log(1-\beta^2)}
+    \ge\frac{3}{16\beta^2}\log(1/\delta).
+\]
+Combining this with~\eqref{eq:dim-lb} and substituting
+$\beta=12\varepsilon/R$ proves~\eqref{eq:lower}. For example, one
+may take $c=1/32768$.
+\end{proof}
+
+\subsection{Two limiting examples}
+
+\paragraph{The half-gap term.}
+Fix $0<a\le R$ and $0\le r<a$. Choose $u$ with $r<u<a$ and
+take all $\{-u,u\}$-valued functions on a set of $M$ points.
+This class has $\fat_{2a}=0$. Choose the input uniformly and assign
+each point an independent uniform label in $\{-u,u\}$, fixed across
+visits. Every fixed labeling has $\Ls=0$. On a fresh point absent
+from the sample, the conditional expected loss is at least $u$.
+For each sample size $n$ some labeling therefore has expected risk
+at least $u(1-n/M)$. Choosing $M$ sufficiently large rules out any
+uniform expected excess bound $r$. The same construction rules out
+a high-probability bound at $r$ for sufficiently small fixed $\delta$,
+since clipping to $[-u,u]$ would give expectation at most $r+2u\delta$.
+
+\paragraph{The radius in original units.}
+There is also a one-point illustration of the factor $R^2$. Let
+$R>1$, $\gamma=1/2$, $\varepsilon=\delta=1/4$ and take the two
+constant predictors $\pm R$, so $d=1$. Under $P_\pm$ set
+$P_\pm(Y=R)=(1\pm1/R)/2$, with the remaining mass at $-R$.
+For $u\in[-R,R]$ the risks are $R\mp u/R$ and the optimum is $R-1$.
+Success requires $u\ge R/2$ under $P_+$ and $u\le -R/2$ under $P_-$.
+Testing by the sign of the output and applying~\eqref{eq:tv} yields
+\[
+ \tfrac12\le\TV(P_+^{\,n},P_-^{\,n})
+   \le\sqrt{1-(1-1/R^2)^n}\le\sqrt n/R.
+\]
+In these fixed accuracy units $n\ge R^2/4$ is necessary.
+
+\appendix
+\section{A self-contained proof of the partial-class bound}\label{app:partial}
+
+This appendix proves Lemma~\ref{lem:partial}. We use the idea
+from~\cite[Section~2]{zou} of stopping a coordinate approximation
+when the conditional probability of a defined sign becomes small.
+We obtain the successive partitions by a potential based on the
+probability of shattering a random coordinate list. Throughout this
+appendix $\Ent$ denotes discrete entropy in nats.
+
+\subsection{Partitions of small entropy}
+
+\begin{lemma}\label{lem:partition}
+Let $U$ be a random vector supported on a nonempty partial class
+$\HH\subseteq\{-1,1,\star\}^m$ of dimension $v$. For every
+$0<\eta\le1/2$, there is a partition of its support with cell index
+$J$ such that, in each cell of positive probability,
+\begin{equation}\label{eq:minority}
+ \sum_{i=1}^m\min(p_i,q_i)\le m\eta,\qquad
+ p_i=\Prob(U_i=1\mid J),\quad q_i=\Prob(U_i=-1\mid J).
+\end{equation}
+The entropy of the cell index satisfies
+\begin{equation}\label{eq:part-entropy}
+      \Ent(J)\le
+       \frac{v\log(4/\eta)\log(2e/\eta)}{\log(4/3)}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $G$ contained in the support, let $P_j(G)$ be the probability
+that $G$ shatters an ordered list of $j$ independent uniform draws
+from $[m]$, with replacement. A repeated coordinate precludes
+shattering of the list. Set $P_0(G)=1$ for $G\ne\varnothing$ and
+$P_j(\varnothing)=0$ for every $j$. With $\alpha=2/\eta$, put
+\[
+      V(G)=\sum_{j=0}^v\alpha^j P_j(G).
+\]
+For $G\ne\varnothing$,
+$1\le V(G)\le(1+\alpha)^v\le(4/\eta)^v$, since $P_j(G)\le1$
+and each binomial coefficient is at least one.
+
+Let $G_i^\pm=\{u\in G:u_i=\pm1\}$. Let $W_i$ be the sum with the
+same weights $\alpha^j$ of the probabilities that $G$ shatters a
+random $j$-list with $i$ appended. A list shattered by either child
+is shattered by $G$. If both children shatter it, $G$ also shatters
+the extended list. Counting the two possibilities gives
+\begin{equation}\label{eq:potential}
+ V(G_i^+)+V(G_i^-)\le V(G)+W_i,\qquad
+ \frac1m\sum_i W_i=\frac{V(G)-1}{\alpha}.
+\end{equation}
+The second identity uses $P_{v+1}(G)=0$.
+
+At a node $G$, compute the probabilities in~\eqref{eq:minority}
+under the law conditional on $U\in G$. Stop if~\eqref{eq:minority}
+holds. Otherwise more than $\eta m$ coordinates satisfy
+$\min(p_i,q_i)\ge\eta/2$, since each minimum is at most $1/2$.
+By~\eqref{eq:potential}, one of these coordinates has $W_i\le V(G)/2$.
+Take $B$ to be the sign child with smaller potential. Then
+$V(B)\le3V(G)/4$.
+
+Split the node into $B$ and $G\setminus B$, putting all undefined
+entries at this coordinate in the latter child. Write
+$p=\Prob(U\in B\mid U\in G)$. Both $p$ and $1-p$ are at least
+$\eta/2$. The binary entropy of this split is at most
+$p\log(e/p)\le p\log(2e/\eta)$. By monotonicity of $V$ under inclusion,
+the conditional expected decrease of $\log V$ is at least
+$p\log(4/3)$. Both children are proper subsets, so the tree is finite.
+Weighting these bounds by the probabilities of reaching the nodes,
+the entropy chain rule gives the leaf entropy as the sum of split
+entropies, while the potential decreases telescope to at most
+$v\log(4/\eta)$. This gives~\eqref{eq:part-entropy}.
+\end{proof}
+
+\subsection{Approximating an optimizing partial vector}
+
+For each $\sigma$, choose a maximizer $U=U(\sigma)$ in
+\eqref{eq:partial}, breaking ties in a fixed order. Starting with the
+trivial partition $\PP_0$ of the sign space, refine each cell of
+$\PP_{j-1}$ by applying Lemma~\ref{lem:partition} to the conditional
+law of $U$ with $\eta=2^{-j}$. Pull the cells back by $U$ to obtain
+$\PP_j$. Writing $\Ent(\PP_j)$ for the entropy of its cell index, we get
+\begin{equation}\label{eq:chainH}
+ \Ent(\PP_j)\le K_1 v(j+2)^3,\qquad K_1=1/\log(4/3).
+\end{equation}
+Indeed, both logarithms in~\eqref{eq:part-entropy} at level $l\ge1$
+are at most $l+2$. Sum the resulting conditional entropies over
+$l\le j$. In each cell of $\PP_j$ the sum in~\eqref{eq:minority}
+is at most $m2^{-j}$, which is also true for $j=0$.
+
+Construct vectors $g_j\in[-1,1]^m$ constant on the cells of $\PP_j$.
+Initially all coordinates are active. Set $g_{0,i}$ equal to the more
+probable of the two defined signs at $i$, breaking all ties toward
+$+1$. For a coordinate still active in a parent cell let
+$s=g_{j-1,i}$. In a child cell put
+\[
+ r=p_i+q_i,\qquad w=\Prob(U_i=-s\mid\text{child cell}).
+\]
+If $r\ge1/4$, set $g_{j,i}$ equal to the more probable defined sign
+in the child and leave the coordinate active. If $r<1/4$, set
+$g_{j,i}=s(1-4w)$ and freeze this coordinate in every descendant
+of the child.
+
+\paragraph{Terminal error.}
+Fix a finite depth $J$. In a cell where coordinate $i$ first freezes,
+the difference $b(\sigma_i,U_i)-\sigma_i g_{J,i}$ is at most
+$4w$, $2$, and $-4w$ when $U_i$ equals $s$, $-s$, and $\star$,
+respectively. These are pointwise upper bounds, even though the
+cell depends on $\sigma$. Its conditional mean is therefore at most
+\[
+       4wr+2w-4w(1-r)=(8r-2)w\le0.
+\]
+For an active coordinate at depth $J$, the conditional mean error
+is at most $2\min(p_i,q_i)$, since only a minority sign can produce
+positive error. For each coordinate, sum first over its freezing
+cells and its remaining active terminal cells. Summing over coordinates
+then gives
+\begin{equation}\label{eq:terminal}
+ \E\sum_{i=1}^m b(\sigma_i,U_i)
+        \le \E\langle\sigma,g_J\rangle+2m2^{-J}.
+\end{equation}
+
+\paragraph{Size of an increment.}
+Write $\Delta_j=g_j-g_{j-1}$. Frozen coordinates do not move.
+For an active parent, a change of sign in a child with $r\ge1/4$
+requires $w\ge r/2\ge1/8$. Its squared increment is then $4\le32w$.
+A newly frozen coordinate has squared increment $16w^2\le32w$.
+Averaging $w$ in the children gives exactly the minority probability
+of the parent, because $s$ was its majority sign. Hence
+\begin{equation}\label{eq:inc}
+                   \E\norm{\Delta_j}^2\le32m\,2^{-(j-1)} .
+\end{equation}
+
+\subsection{Summing the increments}
+
+For any random vector $D$ constant on each cell of a finite partition
+$\PP$ of the sign space,
+\begin{equation}\label{eq:chainEntropy}
+          \E\langle\sigma,D\rangle
+           \le\sqrt{2\Ent(\PP)\,\E\norm{D}^2}.
+\end{equation}
+To see this, fix a cell $A$ of probability $p>0$ on which $D=z$.
+For $\lambda>0$, conditional Jensen and independence of the unconditioned
+signs give
+\[
+ \exp\bigl(\lambda\E[\langle\sigma,z\rangle\mid A]\bigr)
+     \le p^{-1}\E e^{\lambda\langle\sigma,z\rangle}
+     \le p^{-1} e^{\lambda^2\norm{z}^2/2},
+\]
+where the last step uses $\cosh u\le e^{u^2/2}$.
+Taking logarithms and optimizing yields
+$\E[\langle\sigma,z\rangle\mid A]\le\norm{z}\sqrt{2\log(1/p)}$.
+Sum with weights $p$ and apply Cauchy--Schwarz to obtain
+\eqref{eq:chainEntropy}.
+
+\begin{proof}[Completion of the proof of Lemma~\ref{lem:partial}]
+The vector $g_0$ is constant, so $\E\langle\sigma,g_0\rangle=0$.
+Apply~\eqref{eq:chainEntropy} to each $\Delta_j$ on $\PP_j$ and use
+\eqref{eq:chainH}, \eqref{eq:terminal}, and~\eqref{eq:inc} to obtain
+\[
+ \E\sum_{i=1}^m b(\sigma_i,U_i)
+ \le 2m\,2^{-J}
+     +8\sqrt{K_1mv}\sum_{j=1}^J(j+2)^{3/2}2^{-(j-1)/2}.
+\]
+Letting $J$ tend to infinity proves the lemma with
+$C=8\sqrt{K_1}\sum_{j\ge1}(j+2)^{3/2}2^{-(j-1)/2}<\infty$.
+The argument covers $v=0$ and needs no convergence of the vectors $g_J$.
+\end{proof}
+
+\section{Why the measurability condition matters}\label{app:meas}
+
+The next example shows that measurability of each class member alone
+does not suffice when the prediction must be jointly Borel in the
+sample and the query.
+
+\begin{proposition}\label{prop:borel}
+There is a standard Borel space $\X$ and a class of individually
+Borel functions $\F\subseteq\{-1,1\}^\X$ with
+$\fat_{1/4}(\F)=1$ such that, for every $k\ge1$ and every jointly
+Borel prediction rule based on $k$ examples, some finitely supported
+distribution has $\Ls=0$ and expected risk at least $3/4$.
+Consequently no such learner has the guarantee of
+Corollary~\ref{cor:upper} at $R=1$, $\gamma=1/4$, and
+$\varepsilon=\delta=1/8$ uniformly over distributions.
+\end{proposition}
+
+\begin{proof}
+We may clip the learner to $[-1,1]$. Let $\X$ be the disjoint union of
+a point $o$ and the spaces
+\[
+            \{k\}\times[0,1]\times[4k],\qquad k=1,2,\ldots,
+\]
+with their Borel structures. For each $k$, index by $t\in[0,1]$ all
+Borel maps
+\[
+        A_{k,t}:(\X\times[-1,1])^k\times\X\longrightarrow[-1,1],
+\]
+allowing repetitions. Such an indexing exists because Borel subsets
+of a standard Borel space have countable codes and a real-valued map
+is determined by countably many rational sublevel sets. The indexing
+itself need not be measurable.
+
+For each $(k,t)$ consider the block $\{(k,t,i):i\in[4k]\}$. Give
+its points independent uniform signs as fixed labels. Draw $k$
+training positions and then a test position independently and uniformly
+from the block. By the union bound, the test position is unseen with
+probability at least $3/4$. On that event, conditional on all positions
+and observed labels, its sign is still uniform. Every prediction in
+$[-1,1]$ has conditional expected loss one. There is thus a fixed
+labeling for which $A_{k,t}$ has expected test loss at least $3/4$.
+Choose the lexicographically first such labeling on each block.
+
+For each block include the function equal to its chosen labels there
+and to $-1$ everywhere else. Also include the constant $-1$ and the
+function equal to $+1$ only at $o$. Every member is Borel because it
+differs from $-1$ on a finite set. The point $o$ is shattered. A pair
+in a single block has at most two patterns and a pair from different
+blocks cannot receive two positive signs. The same exclusion holds
+for a pair containing $o$. For binary values a positive gap forces
+any shattered pair to realize all four sign patterns, so the dimension
+at gap $1/4$ is exactly one.
+
+Given a rule of sample size $k$, choose an index $t$ representing it.
+The uniform distribution on that block with its chosen labeling is
+realizable and has the claimed expected loss. A risk bound of $1/4$
+with failure probability at most $1/8$ would imply expected loss at
+most $1/4+2/8=1/2$, a contradiction. For a bounded randomized rule
+whose mean prediction is jointly Borel, the same argument applies to
+that mean by convexity.
+\end{proof}
+
+\paragraph{Use of generative AI.}
+OpenAI's ChatGPT assisted with translation and editing, the minimax
+formulation in Section~\ref{sec:loo}, the randomized argument in
+Section~\ref{sec:transfer}, the lower-bound construction in
+Section~\ref{sec:lower}. The full manuscript also disclosed AI assistance with the experimental code, omitted from this snapshot.
+
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2.5pt plus 1pt}
+\bibitem{aden}
+I.~Aden-Ali, Y.~Cherapanamjeri, A.~Shetty, and N.~Zhivotovskiy.
+\href{https://doi.org/10.1109/FOCS57990.2023.00071}{Optimal PAC bounds
+without uniform convergence}.
+In \emph{Proceedings of the 64th IEEE Symposium on Foundations of
+Computer Science}, pp.~1203--1223, 2023.
+
+\bibitem{aiyer}
+S.~Aiyer, Y.~Mansour, S.~Moran, H.~Shao, and T.~Waknine.
+Scale-sensitive shattering: Learnability and evaluability at optimal scale.
+\href{https://arxiv.org/abs/2605.13684v2}{arXiv:2605.13684v2}, 2026.
+
+\bibitem{alon97}
+N.~Alon, S.~Ben-David, N.~Cesa-Bianchi, and D.~Haussler.
+\href{https://doi.org/10.1145/263867.263927}{Scale-sensitive dimensions,
+uniform convergence, and learnability}.
+\emph{Journal of the ACM}, 44(4):615--631, 1997.
+
+\bibitem{alon}
+N.~Alon, S.~Hanneke, S.~Moran, and T.~Waknine.
+Uniform convergence at optimal rate and scale.
+\href{https://arxiv.org/abs/2610.24336}{arXiv:2610.24336}, 2026.
+
+\bibitem{bartlett}
+P.~L.~Bartlett and P.~M.~Long.
+\href{https://doi.org/10.1006/jcss.1997.1557}{Prediction, learning,
+uniform convergence, and scale-sensitive dimensions}.
+\emph{Journal of Computer and System Sciences}, 56(2):174--190, 1998.
+Updated version at \href{https://arxiv.org/abs/2304.11059}{arXiv:2304.11059}.
+
+\bibitem{lugosi}
+N.~Cesa-Bianchi and G.~Lugosi.
+On prediction of individual sequences.
+\emph{Annals of Statistics}, 27(6):1865--1895, 1999.
+
+\bibitem{cesa}
+N.~Cesa-Bianchi and O.~Shamir.
+\href{https://doi.org/10.1007/978-3-642-41136-6_16}{Efficient transductive
+online learning via randomized rounding}.
+In \emph{Empirical Inference: Festschrift in Honor of Vladimir N.~Vapnik},
+pp.~177--194. Springer, 2013.
+\href{https://arxiv.org/abs/1106.2429}{arXiv:1106.2429}.
+
+\bibitem{dughmi}
+S.~Dughmi, Y.~H.~Kalayci, and G.~York.
+\href{https://proceedings.mlr.press/v272/dughmi25a.html}{Is transductive
+learning equivalent to PAC learning?}
+In \emph{Proceedings of the 36th International Conference on Algorithmic
+Learning Theory}, PMLR 272, pp.~418--443, 2025.
+
+\bibitem{kearns}
+M.~J.~Kearns and R.~E.~Schapire.
+\href{https://www.sciencedirect.com/science/article/pii/S0022000005800625}{Efficient
+distribution-free learning of probabilistic concepts}.
+\emph{Journal of Computer and System Sciences}, 48(3):464--497, 1994.
+
+\bibitem{long}
+P.~M.~Long.
+\href{https://doi.org/10.1007/3-540-44581-1_19}{On agnostic learning
+with $\{0,*,1\}$-valued and real-valued hypotheses}.
+In \emph{Computational Learning Theory, COLT/EuroCOLT 2001},
+Lecture Notes in Computer Science 2111, pp.~289--302. Springer, 2001.
+
+\bibitem{mqz}
+M.~E.~Mathiasen, J.~Qian, and N.~Zhivotovskiy.
+An optimal agnostic PAC algorithm.
+\href{https://arxiv.org/abs/2608.06363}{arXiv:2608.06363}, 2026.
+
+\bibitem{zou}
+L.-Y.~Zou.
+The optimal sample complexity of agnostic PAC learning for partial
+concept classes.
+\href{https://arxiv.org/abs/2611.27946}{arXiv:2611.27946}, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}
+
